@@ -1,4 +1,4 @@
-# ospl-fix
+# OTA Security Patch Level Fix
 
 ![](./assets/banner.webp)
 
@@ -24,7 +24,7 @@ At boot this module sets:
 | `ro.vendor.build.security_patch` | `max(ROM SPL, current month on the 5th)` | Kept spoofed for Play Integrity |
 | `/data/adb/tricky_store/security_patch.txt` | `all=<same value>` | Keeps Tricky Store on the current date |
 
-The module installs `/data/adb/service.d/zz-ospl-fix.sh`. The `zz` prefix makes it run **after** Integrity Box's `prop.sh`, so it corrects the spoofed system SPL without overwriting that file.
+The module installs `/data/adb/service.d/ospl-fix.sh`. It corrects the spoofed system SPL without overwriting Integrity Box's `prop.sh`.
 
 ## How do I recognize the problem?
 
@@ -59,12 +59,12 @@ An **Action button** in the root app also runs the fix and the check directly.
 - Safemode (`/data/adb/Box-Brain/safemode`) and the `skip` flag are respected.
 - With `skip`, the vendor SPL is left untouched; the system SPL is still corrected.
 - If the system clock is badly wrong, the ROM SPL is used as the target automatically.
-- If another module runs after `zz-ospl-fix.sh` and spoofs again, the execution order needs to be checked.
+- If another module runs after `ospl-fix.sh` and spoofs again, the execution order needs to be checked.
 - This module does **not** replace Integrity Box / Tricky Store – it only adds the correct system SPL.
 
 ## Uninstallation
 
-Disable or remove the module in your root manager. The `zz-ospl-fix.sh` file in `service.d` is removed automatically.
+Disable or remove the module in your root manager. The `ospl-fix.sh` file in `service.d` is removed automatically.
 
 ## Build from source
 

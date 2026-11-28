@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# OTA SPL Fix - runs at boot from /data/adb/service.d/zz-ospl-fix.sh
+# OTA SPL Fix - runs at boot from /data/adb/service.d/ospl-fix.sh
 # and can also be called manually from the WebUI or the action button.
 
 LOG_DIR="/data/adb/OtaSplFix"
