@@ -78,7 +78,7 @@ This creates `ospl-fix.zip` containing `module.prop`, `customize.sh`, `uninstall
 
 If you find ZAMR useful and would like to support its development and maintenance, you can support me on Ko-fi.
 
-[☕ Support zelect0r/ospl-fix on Ko-fi](https://ko-fi.com/zelect0r)
+[☕️ Support zelect0r/ospl-fix on Ko-fi](https://ko-fi.com/zelect0r)
 
 Your support helps me continue developing and maintaining. Thank you! ❤️
 
