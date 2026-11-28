@@ -1,0 +1,7 @@
+id=ospl-fix
+name=ospl-fix
+version=v1.0
+versionCode=100
+author=zelect0r
+description=Resets the system SPL to the real ROM SPL at boot so the built-in OTA updater no longer treats spoofed dates as a downgrade. Includes a checker WebUI.
+support=https://github.com/zelect0r/ospl-fix

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ospl-fix</title>
+<style>
+  :root { color-scheme: dark; --bg:#111318; --card:#1b1e25; --line:#2c3039; --fg:#e8eaf0; --muted:#9aa1ae; --ok:#4ade80; --bad:#f87171; --warn:#fbbf24; --accent:#60a5fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:16px; background:var(--bg); color:var(--fg); font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  h1 { margin:0 0 4px; font-size:20px; }
+  .sub { color:var(--muted); margin-bottom:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; }
+  .row { display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-bottom:1px solid var(--line); }
+  .row:last-child { border-bottom:0; }
+  .key { color:var(--muted); }
+  .val { font-family:ui-monospace,monospace; text-align:right; word-break:break-all; }
+  .verdict { margin-top:10px; padding:10px 12px; border-radius:8px; font-weight:600; }
+  .verdict.ok { background:rgba(74,222,128,.15); color:var(--ok); }
+  .verdict.bad { background:rgba(248,113,113,.15); color:var(--bad); }
+  .verdict.warn { background:rgba(251,191,36,.15); color:var(--warn); }
+  .buttons { display:flex; flex-wrap:wrap; gap:8px; }
+  button { border:0; border-radius:8px; padding:10px 14px; background:var(--accent); color:#07111f; font-weight:700; cursor:pointer; }
+  button.secondary { background:#303645; color:var(--fg); }
+  button:disabled { opacity:.5; cursor:default; }
+  pre { white-space:pre-wrap; word-break:break-all; max-height:260px; overflow:auto; background:#0d0f13; border-radius:8px; padding:10px; margin:10px 0 0; font:12px/1.45 ui-monospace,monospace; }
+  #toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); background:#333b4b; padding:10px 16px; border-radius:999px; opacity:0; transition:.25s; pointer-events:none; z-index:9; }
+  #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+  .hint { color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<h1>ospl-fix</h1>
+<div class="sub">Checks whether an integrity module has set the system SPL to an incorrect date.</div>
+
+<div class="card">
+  <div class="buttons">
+    <button id="checkBtn">Check</button>
+    <button id="fixBtn" class="secondary">Apply fix</button>
+    <button id="logBtn" class="secondary">Show log</button>
+  </div>
+  <div id="verdict" class="verdict warn">Not checked yet.</div>
+</div>
+
+<div class="card">
+  <div class="row"><span class="key">Real ROM SPL</span><span class="val" id="real">–</span></div>
+  <div class="row"><span class="key">Running system SPL</span><span class="val" id="system">–</span></div>
+  <div class="row"><span class="key">Vendor SPL</span><span class="val" id="vendor">–</span></div>
+  <div class="row"><span class="key">Tricky Store</span><span class="val" id="tricky">–</span></div>
+  <div class="row"><span class="key">service.d script</span><span class="val" id="service">–</span></div>
+  <div class="row"><span class="key">Safemode / skip</span><span class="val" id="flags">–</span></div>
+</div>
+
+<div class="card">
+  <div class="hint">The system SPL must match the real ROM SPL. The vendor SPL and Tricky Store may be higher – they are only for Play Integrity.</div>
+  <pre id="out">Result appears here.</pre>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const MOD = "/data/adb/modules/ospl-fix";
+const $ = id => document.getElementById(id);
+
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function shellApi() {
+  return window.ksu || window.kernelsu || window.Magisk || window.magisk || {};
+}
+
+function runShell(cmd) {
+  const api = shellApi();
+  if (!api || typeof api.exec !== "function") {
+    return Promise.reject(new Error("WebUI shell API unavailable"));
+  }
+  return new Promise((resolve, reject) => {
+    const cb = "__otafix_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+    let done = false;
+    const finish = (ok, value) => {
+      if (done) return;
+      done = true;
+      try { delete window[cb]; } catch (e) {}
+      ok ? resolve(String(value == null ? "" : value)) : reject(new Error(String(value || "Shell error")));
+    };
+    window[cb] = (code, stdout, stderr) => {
+      const exit = typeof code === "number" ? code : Number(code || 0);
+      exit === 0 ? finish(true, stdout || "") : finish(false, stderr || stdout || "Shell error");
+    };
+    try {
+      const r = api.exec(cmd, "{}", cb);
+      if (r && typeof r.then === "function") {
+        r.then(v => finish(true, (v && v.stdout != null) ? v.stdout : (v || "")), e => finish(false, e));
+      }
+    } catch (e) { finish(false, e); }
+    setTimeout(() => finish(false, new Error("Timeout")), 15000);
+  });
+}
+
+function parse(out) {
+  const data = {};
+  out.split(/\r?\n/).forEach(line => {
+    const i = line.indexOf("=");
+    if (i > 0) data[line.slice(0, i)] = line.slice(i + 1);
+  });
+  return data;
+}
+
+function show(data) {
+  $("real").textContent = data.REAL || "–";
+  $("system").textContent = data.SYSTEM || "–";
+  $("vendor").textContent = data.VENDOR || "–";
+  $("tricky").textContent = data.TRICKY || "–";
+  $("service").textContent = data.SERVICE || "–";
+  $("flags").textContent = (data.SAFEMODE || "?") + " / " + (data.SKIP || "?");
+
+  const v = $("verdict");
+  v.className = "verdict";
+  if (data.STATUS === "ok") {
+    v.classList.add("ok");
+    v.textContent = "OK – " + (data.TEXT || "System SPL matches.");
+  } else if (data.STATUS === "blocked") {
+    v.classList.add("bad");
+    v.textContent = "OTA blocked – " + (data.TEXT || "System SPL is wrong.");
+  } else {
+    v.classList.add("warn");
+    v.textContent = data.TEXT || "No result.";
+  }
+  if (data.SERVICE && data.SERVICE !== "present") {
+    v.classList.remove("ok");
+    v.classList.add("warn");
+    v.textContent += " Warning: service.d script is missing!";
+  }
+}
+
+async function check() {
+  try {
+    const out = await runShell("sh " + MOD + "/webroot/check.sh");
+    $("out").textContent = out.trim() || "(empty)";
+    const data = parse(out);
+    show(data);
+    return data;
+  } catch (e) {
+    $("out").textContent = "Error: " + e.message;
+    toast("Check failed");
+    return null;
+  }
+}
+
+$("checkBtn").onclick = () => check();
+
+$("fixBtn").onclick = async () => {
+  const btn = $("fixBtn");
+  btn.disabled = true;
+  try {
+    await runShell("sh " + MOD + "/scripts/fix.sh");
+    toast("Fix applied");
+    await check();
+  } catch (e) {
+    $("out").textContent = "Error: " + e.message;
+    toast("Fix failed");
+  }
+  btn.disabled = false;
+};
+
+$("logBtn").onclick = async () => {
+  try {
+    const out = await runShell("tail -n 40 /data/adb/OtaSplFix/fix.log 2>/dev/null || echo '(no log available)'");
+    $("out").textContent = out.trim() || "(empty)";
+  } catch (e) {
+    $("out").textContent = "Error: " + e.message;
+  }
+};
+
+check();
+</script>
+</body>
+</html>
