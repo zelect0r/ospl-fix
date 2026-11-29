@@ -49,6 +49,11 @@ The module installs `/data/adb/service.d/ospl-fix.sh`. It corrects the spoofed s
 - **Check** – shows the real ROM SPL, the running system SPL, the vendor SPL, the Tricky Store value and a verdict.
 - **Apply fix** – runs the script immediately, without a reboot.
 - **Show log** – displays `/data/adb/OtaSplFix/fix.log`.
+- **🌐 language button** – switches the whole WebUI between English, German,
+  French, Spanish, Russian, Polish, Chinese, Danish, Finnish, Greek, Italian,
+  Japanese, Dutch and Czech. It follows the system/WebView language by default
+  and remembers a manual choice; **Auto (system)** restores automatic detection.
+  The menu uses the shared `webroot/i18n.js` helper; each module keeps its own dictionary.
 
 There is deliberately no free date field: the date the OTA updater expects is always the real SPL from `/system/build.prop`. An incorrect higher date is exactly the problem this module fixes.
 
