@@ -4,6 +4,8 @@
 
 A small root module for **Magisk / KernelSU / APatch** that makes the built-in OTA updater work again when an integrity module has spoofed the security patch level to an incorrect date.
 
+> **MMRL:** Please use [MMRL v34016](https://github.com/MMRLApp/MMRL/releases/tag/v34016) with [ZAMR](https://github.com/zelect0r/zamr) (MMRL base URL: https://zelect0r.github.io/zamr/). Other MMRL versions are currently broken.
+
 ## What is it for?
 
 Modules such as Integrity Box, Play Integrity Fix/Fork or Tricky add-ons set
