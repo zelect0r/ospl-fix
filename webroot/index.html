@@ -60,16 +60,16 @@
 </div>
 
 <div class="card">
-  <div class="row"><span class="key" data-i18n="real">Real ROM SPL</span><span class="val" id="real">–</span></div>
-  <div class="row"><span class="key" data-i18n="system">Running system SPL</span><span class="val" id="system">–</span></div>
-  <div class="row"><span class="key" data-i18n="vendor">Vendor SPL</span><span class="val" id="vendor">–</span></div>
-  <div class="row"><span class="key" data-i18n="tricky">Tricky Store</span><span class="val" id="tricky">–</span></div>
-  <div class="row"><span class="key" data-i18n="service">service.d script</span><span class="val" id="service">–</span></div>
-  <div class="row"><span class="key" data-i18n="flags">Safemode / skip</span><span class="val" id="flags">–</span></div>
+  <div class="row"><span class="key" data-i18n="real">Real ROM SPL</span><span class="val" id="real">-</span></div>
+  <div class="row"><span class="key" data-i18n="system">Running system SPL</span><span class="val" id="system">-</span></div>
+  <div class="row"><span class="key" data-i18n="vendor">Vendor SPL</span><span class="val" id="vendor">-</span></div>
+  <div class="row"><span class="key" data-i18n="tricky">Tricky Store</span><span class="val" id="tricky">-</span></div>
+  <div class="row"><span class="key" data-i18n="service">service.d script</span><span class="val" id="service">-</span></div>
+  <div class="row"><span class="key" data-i18n="flags">Safemode / skip</span><span class="val" id="flags">-</span></div>
 </div>
 
 <div class="card">
-  <div class="hint" data-i18n="hint">The system SPL must match the real ROM SPL. The vendor SPL and Tricky Store may be higher – they are only for Play Integrity.</div>
+  <div class="hint" data-i18n="hint">The system SPL must match the real ROM SPL. The vendor SPL and Tricky Store may be higher - they are only for Play Integrity.</div>
   <pre id="out">Result appears here.</pre>
 </div>
 
@@ -82,140 +82,140 @@ en:{
  sub:`Checks whether an integrity module has set the system SPL to an incorrect date.`, lang:`Language`, auto:`Auto (system)`,
  check:`Check`, fix:`Apply fix`, log:`Show log`, notChecked:`Not checked yet.`,
  real:`Real ROM SPL`, system:`Running system SPL`, vendor:`Vendor SPL`, tricky:`Tricky Store`, service:`service.d script`, flags:`Safemode / skip`,
- hint:`The system SPL must match the real ROM SPL. The vendor SPL and Tricky Store may be higher – they are only for Play Integrity.`,
+ hint:`The system SPL must match the real ROM SPL. The vendor SPL and Tricky Store may be higher - they are only for Play Integrity.`,
  resultHere:`Result appears here.`, failed:`Check failed`, fixOk:`Fix applied`, fixFail:`Fix failed`,
  error:`Error`, shellErr:`WebUI shell API unavailable`, noLog:`(no log available)`, empty:`(empty)`, timeout:`Timeout`,
- okPrefix:`OK – `, blockedPrefix:`OTA blocked – `, warnService:` Warning: service.d script is missing!`, noResult:`No result.`,
+ okPrefix:`OK - `, blockedPrefix:`OTA blocked - `, warnService:` Warning: service.d script is missing!`, noResult:`No result.`,
  textOk:`System SPL matches the ROM SPL - OTA should work.`, textBlocked:`System SPL differs from the ROM SPL - OTA may be rejected as a downgrade.`
 },
 de:{
  sub:`Prüft, ob ein Integritätsmodul die System-SPL auf ein falsches Datum gesetzt hat.`, lang:`Sprache`, auto:`Automatisch (System)`,
  check:`Prüfen`, fix:`Fix anwenden`, log:`Log anzeigen`, notChecked:`Noch nicht geprüft.`,
  real:`Echte ROM-SPL`, system:`Laufende System-SPL`, vendor:`Vendor-SPL`, tricky:`Tricky Store`, service:`service.d-Skript`, flags:`Safemode / skip`,
- hint:`Die System-SPL muss der echten ROM-SPL entsprechen. Vendor-SPL und Tricky Store dürfen höher sein – sie dienen nur Play Integrity.`,
+ hint:`Die System-SPL muss der echten ROM-SPL entsprechen. Vendor-SPL und Tricky Store dürfen höher sein - sie dienen nur Play Integrity.`,
  resultHere:`Ergebnis erscheint hier.`, failed:`Prüfung fehlgeschlagen`, fixOk:`Fix angewendet`, fixFail:`Fix fehlgeschlagen`,
  error:`Fehler`, shellErr:`WebUI-Shell-API nicht verfügbar`, noLog:`(kein Log verfügbar)`, empty:`(leer)`, timeout:`Zeitüberschreitung`,
- okPrefix:`OK – `, blockedPrefix:`OTA blockiert – `, warnService:` Warnung: service.d-Skript fehlt!`, noResult:`Kein Ergebnis.`,
- textOk:`System-SPL entspricht der ROM-SPL – OTA sollte funktionieren.`, textBlocked:`System-SPL weicht von der ROM-SPL ab – OTA könnte als Downgrade abgelehnt werden.`
+ okPrefix:`OK - `, blockedPrefix:`OTA blockiert - `, warnService:` Warnung: service.d-Skript fehlt!`, noResult:`Kein Ergebnis.`,
+ textOk:`System-SPL entspricht der ROM-SPL - OTA sollte funktionieren.`, textBlocked:`System-SPL weicht von der ROM-SPL ab - OTA könnte als Downgrade abgelehnt werden.`
 },
 fr:{
  sub:`Vérifie si un module d'intégrité a fixé la SPL système à une date incorrecte.`, lang:`Langue`, auto:`Auto (système)`,
  check:`Vérifier`, fix:`Appliquer le correctif`, log:`Afficher le journal`, notChecked:`Pas encore vérifié.`,
  real:`Vraie SPL ROM`, system:`SPL système active`, vendor:`SPL vendor`, tricky:`Tricky Store`, service:`Script service.d`, flags:`Safemode / skip`,
- hint:`La SPL système doit correspondre à la vraie SPL ROM. La SPL vendor et Tricky Store peuvent être plus élevées – elles servent uniquement à Play Integrity.`,
+ hint:`La SPL système doit correspondre à la vraie SPL ROM. La SPL vendor et Tricky Store peuvent être plus élevées - elles servent uniquement à Play Integrity.`,
  resultHere:`Le résultat apparaît ici.`, failed:`Vérification échouée`, fixOk:`Correctif appliqué`, fixFail:`Échec du correctif`,
  error:`Erreur`, shellErr:`API shell WebUI indisponible`, noLog:`(aucun journal disponible)`, empty:`(vide)`, timeout:`Délai dépassé`,
- okPrefix:`OK – `, blockedPrefix:`OTA bloqué – `, warnService:` Attention : script service.d manquant !`, noResult:`Aucun résultat.`,
+ okPrefix:`OK - `, blockedPrefix:`OTA bloqué - `, warnService:` Attention : script service.d manquant !`, noResult:`Aucun résultat.`,
  textOk:`La SPL système correspond à la SPL ROM - l'OTA devrait fonctionner.`, textBlocked:`La SPL système diffère de la SPL ROM - l'OTA peut être rejeté comme rétrogradation.`
 },
 es:{
  sub:`Comprueba si un módulo de integridad ha puesto la SPL del sistema en una fecha incorrecta.`, lang:`Idioma`, auto:`Automático (sistema)`,
  check:`Comprobar`, fix:`Aplicar corrección`, log:`Ver registro`, notChecked:`Aún no comprobado.`,
  real:`SPL real de la ROM`, system:`SPL del sistema en uso`, vendor:`SPL del vendor`, tricky:`Tricky Store`, service:`Script service.d`, flags:`Safemode / skip`,
- hint:`La SPL del sistema debe coincidir con la SPL real de la ROM. La SPL del vendor y Tricky Store pueden ser superiores – solo sirven para Play Integrity.`,
+ hint:`La SPL del sistema debe coincidir con la SPL real de la ROM. La SPL del vendor y Tricky Store pueden ser superiores - solo sirven para Play Integrity.`,
  resultHere:`El resultado aparece aquí.`, failed:`Comprobación fallida`, fixOk:`Corrección aplicada`, fixFail:`Falló la corrección`,
  error:`Error`, shellErr:`API shell de WebUI no disponible`, noLog:`(no hay registro disponible)`, empty:`(vacío)`, timeout:`Tiempo de espera agotado`,
- okPrefix:`OK – `, blockedPrefix:`OTA bloqueado – `, warnService:` Aviso: falta el script service.d`, noResult:`Sin resultado.`,
+ okPrefix:`OK - `, blockedPrefix:`OTA bloqueado - `, warnService:` Aviso: falta el script service.d`, noResult:`Sin resultado.`,
  textOk:`La SPL del sistema coincide con la SPL de la ROM - la OTA debería funcionar.`, textBlocked:`La SPL del sistema difiere de la SPL de la ROM - la OTA puede rechazarse como downgrade.`
 },
 ru:{
  sub:`Проверяет, установил ли модуль целостности неверную дату SPL системы.`, lang:`Язык`, auto:`Авто (системный)`,
  check:`Проверить`, fix:`Применить исправление`, log:`Показать журнал`, notChecked:`Ещё не проверено.`,
  real:`Реальная SPL ROM`, system:`Текущая SPL системы`, vendor:`SPL вендора`, tricky:`Tricky Store`, service:`Скрипт service.d`, flags:`Safemode / skip`,
- hint:`SPL системы должна совпадать с реальной SPL ROM. SPL вендора и Tricky Store могут быть выше – они нужны только для Play Integrity.`,
+ hint:`SPL системы должна совпадать с реальной SPL ROM. SPL вендора и Tricky Store могут быть выше - они нужны только для Play Integrity.`,
  resultHere:`Результат появится здесь.`, failed:`Проверка не удалась`, fixOk:`Исправление применено`, fixFail:`Ошибка исправления`,
  error:`Ошибка`, shellErr:`Shell API WebUI недоступен`, noLog:`(журнал недоступен)`, empty:`(пусто)`, timeout:`Превышено время ожидания`,
- okPrefix:`OK – `, blockedPrefix:`OTA заблокирован – `, warnService:` Внимание: скрипт service.d отсутствует!`, noResult:`Нет результата.`,
+ okPrefix:`OK - `, blockedPrefix:`OTA заблокирован - `, warnService:` Внимание: скрипт service.d отсутствует!`, noResult:`Нет результата.`,
  textOk:`SPL системы совпадает с SPL ROM - OTA должен работать.`, textBlocked:`SPL системы отличается от SPL ROM - OTA может быть отклонён как понижение версии.`
 },
 pl:{
  sub:`Sprawdza, czy moduł integralności ustawił błędną datę SPL systemu.`, lang:`Język`, auto:`Automatycznie (systemowy)`,
  check:`Sprawdź`, fix:`Zastosuj poprawkę`, log:`Pokaż log`, notChecked:`Jeszcze nie sprawdzono.`,
  real:`Prawdziwe SPL ROM`, system:`Aktualne SPL systemu`, vendor:`SPL vendora`, tricky:`Tricky Store`, service:`Skrypt service.d`, flags:`Safemode / skip`,
- hint:`SPL systemu musi odpowiadać prawdziwemu SPL ROM. SPL vendora i Tricky Store mogą być wyższe – służą tylko do Play Integrity.`,
+ hint:`SPL systemu musi odpowiadać prawdziwemu SPL ROM. SPL vendora i Tricky Store mogą być wyższe - służą tylko do Play Integrity.`,
  resultHere:`Wynik pojawi się tutaj.`, failed:`Sprawdzanie nie powiodło się`, fixOk:`Poprawka zastosowana`, fixFail:`Poprawka nie powiodła się`,
  error:`Błąd`, shellErr:`API powłoki WebUI niedostępne`, noLog:`(brak dostępnego logu)`, empty:`(puste)`, timeout:`Przekroczono czas oczekiwania`,
- okPrefix:`OK – `, blockedPrefix:`OTA zablokowany – `, warnService:` Uwaga: brak skryptu service.d!`, noResult:`Brak wyniku.`,
+ okPrefix:`OK - `, blockedPrefix:`OTA zablokowany - `, warnService:` Uwaga: brak skryptu service.d!`, noResult:`Brak wyniku.`,
  textOk:`SPL systemu odpowiada SPL ROM - OTA powinien działać.`, textBlocked:`SPL systemu różni się od SPL ROM - OTA może zostać odrzucony jako downgrade.`
 },
 zh:{
  sub:`检查完整性模块是否把系统 SPL 设成了错误日期。`, lang:`语言`, auto:`自动（系统）`,
  check:`检查`, fix:`应用修复`, log:`显示日志`, notChecked:`尚未检查。`,
  real:`真实 ROM SPL`, system:`当前系统 SPL`, vendor:`Vendor SPL`, tricky:`Tricky Store`, service:`service.d 脚本`, flags:`Safemode / skip`,
- hint:`系统 SPL 必须与真实 ROM SPL 一致。Vendor SPL 和 Tricky Store 可以更高 —— 它们只用于 Play Integrity。`,
+ hint:`系统 SPL 必须与真实 ROM SPL 一致。Vendor SPL 和 Tricky Store 可以更高 - 它们只用于 Play Integrity。`,
  resultHere:`结果显示在这里。`, failed:`检查失败`, fixOk:`修复已应用`, fixFail:`修复失败`,
  error:`错误`, shellErr:`WebUI Shell API 不可用`, noLog:`(无可用日志)`, empty:`(空)`, timeout:`超时`,
- okPrefix:`OK – `, blockedPrefix:`OTA 已阻止 – `, warnService:` 警告：缺少 service.d 脚本！`, noResult:`无结果。`,
+ okPrefix:`OK - `, blockedPrefix:`OTA 已阻止 - `, warnService:` 警告：缺少 service.d 脚本！`, noResult:`无结果。`,
  textOk:`系统 SPL 与 ROM SPL 一致 - OTA 应该可用。`, textBlocked:`系统 SPL 与 ROM SPL 不一致 - OTA 可能因降级被拒绝。`
 },
 da:{
  sub:`Tjekker, om et integritetsmodul har sat system-SPL til en forkert dato.`, lang:`Sprog`, auto:`Automatisk (system)`,
  check:`Tjek`, fix:`Anvend rettelse`, log:`Vis log`, notChecked:`Ikke tjekket endnu.`,
  real:`Rigtig ROM-SPL`, system:`Kørende system-SPL`, vendor:`Vendor-SPL`, tricky:`Tricky Store`, service:`service.d-script`, flags:`Safemode / skip`,
- hint:`System-SPL skal matche den rigtige ROM-SPL. Vendor-SPL og Tricky Store må gerne være højere – de bruges kun til Play Integrity.`,
+ hint:`System-SPL skal matche den rigtige ROM-SPL. Vendor-SPL og Tricky Store må gerne være højere - de bruges kun til Play Integrity.`,
  resultHere:`Resultatet vises her.`, failed:`Tjek mislykkedes`, fixOk:`Rettelse anvendt`, fixFail:`Rettelse mislykkedes`,
  error:`Fejl`, shellErr:`WebUI-shell-API ikke tilgængelig`, noLog:`(ingen log tilgængelig)`, empty:`(tom)`, timeout:`Tidsudløb`,
- okPrefix:`OK – `, blockedPrefix:`OTA blokeret – `, warnService:` Advarsel: service.d-script mangler!`, noResult:`Intet resultat.`,
+ okPrefix:`OK - `, blockedPrefix:`OTA blokeret - `, warnService:` Advarsel: service.d-script mangler!`, noResult:`Intet resultat.`,
  textOk:`System-SPL matcher ROM-SPL - OTA burde virke.`, textBlocked:`System-SPL afviger fra ROM-SPL - OTA kan afvises som downgrade.`
 },
 fi:{
  sub:`Tarkistaa, onko integriteettimoduuli asettanut järjestelmän SPL:n väärään päivämäärään.`, lang:`Kieli`, auto:`Automaattinen (järjestelmä)`,
  check:`Tarkista`, fix:`Käytä korjausta`, log:`Näytä loki`, notChecked:`Ei vielä tarkistettu.`,
  real:`Todellinen ROM-SPL`, system:`Käynnissä oleva järjestelmän SPL`, vendor:`Vendor-SPL`, tricky:`Tricky Store`, service:`service.d-skripti`, flags:`Safemode / skip`,
- hint:`Järjestelmän SPL:n täytyy vastata todellista ROM-SPL:ää. Vendor-SPL ja Tricky Store voivat olla korkeampia – ne ovat vain Play Integrityä varten.`,
+ hint:`Järjestelmän SPL:n täytyy vastata todellista ROM-SPL:ää. Vendor-SPL ja Tricky Store voivat olla korkeampia - ne ovat vain Play Integrityä varten.`,
  resultHere:`Tulos näkyy täällä.`, failed:`Tarkistus epäonnistui`, fixOk:`Korjaus käytetty`, fixFail:`Korjaus epäonnistui`,
  error:`Virhe`, shellErr:`WebUI-shell-API ei käytettävissä`, noLog:`(ei lokia saatavilla)`, empty:`(tyhjä)`, timeout:`Aikakatkaisu`,
- okPrefix:`OK – `, blockedPrefix:`OTA estetty – `, warnService:` Varoitus: service.d-skripti puuttuu!`, noResult:`Ei tulosta.`,
+ okPrefix:`OK - `, blockedPrefix:`OTA estetty - `, warnService:` Varoitus: service.d-skripti puuttuu!`, noResult:`Ei tulosta.`,
  textOk:`Järjestelmän SPL vastaa ROM-SPL:ää - OTA:n pitäisi toimia.`, textBlocked:`Järjestelmän SPL poikkeaa ROM-SPL:stä - OTA voidaan hylätä alennuksena.`
 },
 el:{
  sub:`Ελέγχει αν μια μονάδα ακεραιότητας έχει ορίσει λάθος ημερομηνία SPL συστήματος.`, lang:`Γλώσσα`, auto:`Αυτόματα (σύστημα)`,
  check:`Έλεγχος`, fix:`Εφαρμογή διόρθωσης`, log:`Εμφάνιση καταγραφής`, notChecked:`Δεν ελέγχθηκε ακόμη.`,
  real:`Πραγματικό SPL ROM`, system:`Τρέχον SPL συστήματος`, vendor:`SPL vendor`, tricky:`Tricky Store`, service:`Σενάριο service.d`, flags:`Safemode / skip`,
- hint:`Το SPL συστήματος πρέπει να ταιριάζει με το πραγματικό SPL ROM. Το SPL vendor και το Tricky Store μπορεί να είναι υψηλότερα – χρησιμεύουν μόνο στο Play Integrity.`,
+ hint:`Το SPL συστήματος πρέπει να ταιριάζει με το πραγματικό SPL ROM. Το SPL vendor και το Tricky Store μπορεί να είναι υψηλότερα - χρησιμεύουν μόνο στο Play Integrity.`,
  resultHere:`Το αποτέλεσμα εμφανίζεται εδώ.`, failed:`Ο έλεγχος απέτυχε`, fixOk:`Η διόρθωση εφαρμόστηκε`, fixFail:`Η διόρθωση απέτυχε`,
  error:`Σφάλμα`, shellErr:`Το API shell του WebUI δεν είναι διαθέσιμο`, noLog:`(δεν υπάρχει καταγραφή)`, empty:`(κενό)`, timeout:`Λήξη χρόνου`,
- okPrefix:`OK – `, blockedPrefix:`OTA μπλοκαρισμένο – `, warnService:` Προειδοποίηση: λείπει το σενάριο service.d!`, noResult:`Κανένα αποτέλεσμα.`,
+ okPrefix:`OK - `, blockedPrefix:`OTA μπλοκαρισμένο - `, warnService:` Προειδοποίηση: λείπει το σενάριο service.d!`, noResult:`Κανένα αποτέλεσμα.`,
  textOk:`Το SPL συστήματος ταιριάζει με το SPL ROM - το OTA θα πρέπει να λειτουργεί.`, textBlocked:`Το SPL συστήματος διαφέρει από το SPL ROM - το OTA μπορεί να απορριφθεί ως υποβάθμιση.`
 },
 it:{
  sub:`Controlla se un modulo di integrità ha impostato una data SPL di sistema errata.`, lang:`Lingua`, auto:`Automatico (sistema)`,
  check:`Controlla`, fix:`Applica correzione`, log:`Mostra log`, notChecked:`Non ancora controllato.`,
  real:`Vera SPL ROM`, system:`SPL di sistema attiva`, vendor:`SPL vendor`, tricky:`Tricky Store`, service:`Script service.d`, flags:`Safemode / skip`,
- hint:`La SPL di sistema deve corrispondere alla vera SPL ROM. La SPL vendor e Tricky Store possono essere più alte – servono solo a Play Integrity.`,
+ hint:`La SPL di sistema deve corrispondere alla vera SPL ROM. La SPL vendor e Tricky Store possono essere più alte - servono solo a Play Integrity.`,
  resultHere:`Il risultato appare qui.`, failed:`Controllo non riuscito`, fixOk:`Correzione applicata`, fixFail:`Correzione non riuscita`,
  error:`Errore`, shellErr:`API shell WebUI non disponibile`, noLog:`(nessun log disponibile)`, empty:`(vuoto)`, timeout:`Tempo scaduto`,
- okPrefix:`OK – `, blockedPrefix:`OTA bloccato – `, warnService:` Attenzione: manca lo script service.d!`, noResult:`Nessun risultato.`,
+ okPrefix:`OK - `, blockedPrefix:`OTA bloccato - `, warnService:` Attenzione: manca lo script service.d!`, noResult:`Nessun risultato.`,
  textOk:`La SPL di sistema corrisponde alla SPL ROM - l'OTA dovrebbe funzionare.`, textBlocked:`La SPL di sistema differisce dalla SPL ROM - l'OTA può essere rifiutato come downgrade.`
 },
 ja:{
  sub:`整合性モジュールがシステム SPL を誤った日付に設定していないか確認します。`, lang:`言語`, auto:`自動（システム）`,
  check:`確認`, fix:`修正を適用`, log:`ログを表示`, notChecked:`まだ確認していません。`,
  real:`実際の ROM SPL`, system:`実行中のシステム SPL`, vendor:`Vendor SPL`, tricky:`Tricky Store`, service:`service.d スクリプト`, flags:`Safemode / skip`,
- hint:`システム SPL は実際の ROM SPL と一致する必要があります。Vendor SPL と Tricky Store は上位でも構いません — Play Integrity 専用です。`,
+ hint:`システム SPL は実際の ROM SPL と一致する必要があります。Vendor SPL と Tricky Store は上位でも構いません - Play Integrity 専用です。`,
  resultHere:`結果はここに表示されます。`, failed:`確認に失敗しました`, fixOk:`修正を適用しました`, fixFail:`修正に失敗しました`,
  error:`エラー`, shellErr:`WebUI シェル API が利用できません`, noLog:`(利用できるログがありません)`, empty:`(空)`, timeout:`タイムアウト`,
- okPrefix:`OK – `, blockedPrefix:`OTA ブロック – `, warnService:` 警告: service.d スクリプトがありません!`, noResult:`結果がありません。`,
+ okPrefix:`OK - `, blockedPrefix:`OTA ブロック - `, warnService:` 警告: service.d スクリプトがありません!`, noResult:`結果がありません。`,
  textOk:`システム SPL が ROM SPL と一致しています - OTA は動作するはずです。`, textBlocked:`システム SPL が ROM SPL と異なります - OTA がダウングレードとして拒否される可能性があります。`
 },
 nl:{
  sub:`Controleert of een integriteitsmodule de systeem-SPL op een verkeerde datum heeft gezet.`, lang:`Taal`, auto:`Automatisch (systeem)`,
  check:`Controleren`, fix:`Correctie toepassen`, log:`Logboek tonen`, notChecked:`Nog niet gecontroleerd.`,
  real:`Echte ROM-SPL`, system:`Actuele systeem-SPL`, vendor:`Vendor-SPL`, tricky:`Tricky Store`, service:`service.d-script`, flags:`Safemode / skip`,
- hint:`De systeem-SPL moet overeenkomen met de echte ROM-SPL. De vendor-SPL en Tricky Store mogen hoger zijn – ze zijn alleen voor Play Integrity.`,
+ hint:`De systeem-SPL moet overeenkomen met de echte ROM-SPL. De vendor-SPL en Tricky Store mogen hoger zijn - ze zijn alleen voor Play Integrity.`,
  resultHere:`Het resultaat verschijnt hier.`, failed:`Controle mislukt`, fixOk:`Correctie toegepast`, fixFail:`Correctie mislukt`,
  error:`Fout`, shellErr:`WebUI-shell-API niet beschikbaar`, noLog:`(geen logboek beschikbaar)`, empty:`(leeg)`, timeout:`Time-out`,
- okPrefix:`OK – `, blockedPrefix:`OTA geblokkeerd – `, warnService:` Waarschuwing: service.d-script ontbreekt!`, noResult:`Geen resultaat.`,
+ okPrefix:`OK - `, blockedPrefix:`OTA geblokkeerd - `, warnService:` Waarschuwing: service.d-script ontbreekt!`, noResult:`Geen resultaat.`,
  textOk:`De systeem-SPL komt overeen met de ROM-SPL - OTA zou moeten werken.`, textBlocked:`De systeem-SPL wijkt af van de ROM-SPL - OTA kan als downgrade worden geweigerd.`
 },
 cs:{
  sub:`Kontroluje, zda modul integrity nenastavil systémové SPL na nesprávné datum.`, lang:`Jazyk`, auto:`Automaticky (systém)`,
  check:`Kontrolovat`, fix:`Použít opravu`, log:`Zobrazit protokol`, notChecked:`Zatím nekontrolováno.`,
  real:`Skutečné SPL ROM`, system:`Aktuální SPL systému`, vendor:`SPL vendora`, tricky:`Tricky Store`, service:`Skript service.d`, flags:`Safemode / skip`,
- hint:`SPL systému musí odpovídat skutečnému SPL ROM. SPL vendora a Tricky Store mohou být vyšší – slouží jen pro Play Integrity.`,
+ hint:`SPL systému musí odpovídat skutečnému SPL ROM. SPL vendora a Tricky Store mohou být vyšší - slouží jen pro Play Integrity.`,
  resultHere:`Výsledek se zobrazí zde.`, failed:`Kontrola selhala`, fixOk:`Oprava použita`, fixFail:`Oprava selhala`,
  error:`Chyba`, shellErr:`Shell API WebUI není dostupné`, noLog:`(není dostupný protokol)`, empty:`(prázdné)`, timeout:`Časový limit`,
- okPrefix:`OK – `, blockedPrefix:`OTA zablokován – `, warnService:` Upozornění: chybí skript service.d!`, noResult:`Žádný výsledek.`,
+ okPrefix:`OK - `, blockedPrefix:`OTA zablokován - `, warnService:` Upozornění: chybí skript service.d!`, noResult:`Žádný výsledek.`,
  textOk:`SPL systému odpovídá SPL ROM - OTA by měl fungovat.`, textBlocked:`SPL systému se liší od SPL ROM - OTA může být odmítnut jako downgrade.`
 },
 hi:{
@@ -232,7 +232,7 @@ hi:{
  tricky:`Tricky Store`,
  service:`service.d स्क्रिप्ट`,
  flags:`Safemode / skip`,
- hint:`सिस्टम SPL वास्तविक ROM SPL से मेल खाना चाहिए। वेंडर SPL और Tricky Store अधिक हो सकते हैं — वे सिर्फ़ Play Integrity के लिए हैं।`,
+ hint:`सिस्टम SPL वास्तविक ROM SPL से मेल खाना चाहिए। वेंडर SPL और Tricky Store अधिक हो सकते हैं - वे सिर्फ़ Play Integrity के लिए हैं।`,
  resultHere:`परिणाम यहाँ दिखेगा।`,
  failed:`जाँच विफल`,
  fixOk:`फ़िक्स लागू हुआ`,
@@ -242,8 +242,8 @@ hi:{
  noLog:`(कोई लॉग नहीं)`,
  empty:`(ख़ाली)`,
  timeout:`टाइमआउट`,
- okPrefix:`OK – `,
- blockedPrefix:`OTA ब्लॉक – `,
+ okPrefix:`OK - `,
+ blockedPrefix:`OTA ब्लॉक - `,
  warnService:` चेतावनी: service.d स्क्रिप्ट गायब है!`,
  noResult:`कोई परिणाम नहीं।`,
  textOk:`सिस्टम SPL, ROM SPL से मेल खाता है - OTA काम करना चाहिए।`,
@@ -263,7 +263,7 @@ ar:{
  tricky:`Tricky Store`,
  service:`سكربت service.d`,
  flags:`Safemode / skip`,
- hint:`يجب أن يتطابق SPL النظام مع SPL الحقيقي للـ ROM. قد يكون SPL البائع و Tricky Store أعلى —هما مخصصان لـ Play Integrity فقط.`,
+ hint:`يجب أن يتطابق SPL النظام مع SPL الحقيقي للـ ROM. قد يكون SPL البائع و Tricky Store أعلى -هما مخصصان لـ Play Integrity فقط.`,
  resultHere:`تظهر النتيجة هنا.`,
  failed:`فشل الفحص`,
  fixOk:`تم تطبيق الإصلاح`,
@@ -273,8 +273,8 @@ ar:{
  noLog:`(لا يوجد سجل)`,
  empty:`(فارغ)`,
  timeout:`انتهت المهلة`,
- okPrefix:`OK – `,
- blockedPrefix:`OTA محجوب – `,
+ okPrefix:`OK - `,
+ blockedPrefix:`OTA محجوب - `,
  warnService:` تحذير: سكربت service.d مفقود!`,
  noResult:`لا توجد نتيجة.`,
  textOk:`SPL النظام يطابق SPL الـ ROM - من المفترض أن يعمل OTA.`,
@@ -294,7 +294,7 @@ pt:{
  tricky:`Tricky Store`,
  service:`Script service.d`,
  flags:`Safemode / skip`,
- hint:`O SPL do sistema deve corresponder ao SPL real do ROM. O SPL do vendor e o Tricky Store podem ser maiores — servem apenas para o Play Integrity.`,
+ hint:`O SPL do sistema deve corresponder ao SPL real do ROM. O SPL do vendor e o Tricky Store podem ser maiores - servem apenas para o Play Integrity.`,
  resultHere:`O resultado aparece aqui.`,
  failed:`Verificação falhou`,
  fixOk:`Correção aplicada`,
@@ -304,8 +304,8 @@ pt:{
  noLog:`(sem log disponível)`,
  empty:`(vazio)`,
  timeout:`Tempo limite`,
- okPrefix:`OK – `,
- blockedPrefix:`OTA bloqueado – `,
+ okPrefix:`OK - `,
+ blockedPrefix:`OTA bloqueado - `,
  warnService:` Aviso: script service.d ausente!`,
  noResult:`Sem resultado.`,
  textOk:`O SPL do sistema corresponde ao SPL do ROM - o OTA deve funcionar.`,
@@ -325,7 +325,7 @@ id:{
  tricky:`Tricky Store`,
  service:`Skrip service.d`,
  flags:`Safemode / skip`,
- hint:`SPL sistem harus cocok dengan SPL ROM sebenarnya. SPL vendor dan Tricky Store boleh lebih tinggi — keduanya hanya untuk Play Integrity.`,
+ hint:`SPL sistem harus cocok dengan SPL ROM sebenarnya. SPL vendor dan Tricky Store boleh lebih tinggi - keduanya hanya untuk Play Integrity.`,
  resultHere:`Hasil muncul di sini.`,
  failed:`Pemeriksaan gagal`,
  fixOk:`Perbaikan diterapkan`,
@@ -335,8 +335,8 @@ id:{
  noLog:`(tidak ada log)`,
  empty:`(kosong)`,
  timeout:`Waktu habis`,
- okPrefix:`OK – `,
- blockedPrefix:`OTA diblokir – `,
+ okPrefix:`OK - `,
+ blockedPrefix:`OTA diblokir - `,
  warnService:` Peringatan: skrip service.d tidak ada!`,
  noResult:`Tidak ada hasil.`,
  textOk:`SPL sistem cocok dengan SPL ROM - OTA seharusnya berfungsi.`,
@@ -420,11 +420,11 @@ function parse(out) {
 
 function show(data) {
   lastData = data;
-  $("real").textContent = data.REAL || "–";
-  $("system").textContent = data.SYSTEM || "–";
-  $("vendor").textContent = data.VENDOR || "–";
-  $("tricky").textContent = data.TRICKY || "–";
-  $("service").textContent = data.SERVICE || "–";
+  $("real").textContent = data.REAL || "-";
+  $("system").textContent = data.SYSTEM || "-";
+  $("vendor").textContent = data.VENDOR || "-";
+  $("tricky").textContent = data.TRICKY || "-";
+  $("service").textContent = data.SERVICE || "-";
   $("flags").textContent = (data.SAFEMODE || "?") + " / " + (data.SKIP || "?");
 
   const v = $("verdict");

@@ -12,7 +12,7 @@ Modules such as Integrity Box, Play Integrity Fix/Fork or Tricky add-ons set
 ro.build.version.security_patch
 ```
 
-to an artificially new date at boot. The OTA updater (`update_engine`) compares this value with the `post-security-patch-level` of the OTA package. If the set value is **higher** than the one in the package, the update is aborted as an alleged downgrade – even though the ROM is actually up to date.
+to an artificially new date at boot. The OTA updater (`update_engine`) compares this value with the `post-security-patch-level` of the OTA package. If the set value is **higher** than the one in the package, the update is aborted as an alleged downgrade - even though the ROM is actually up to date.
 
 **The fix is not to guess a different desired date, but to restore the real SPL of the ROM.**
 
@@ -46,15 +46,15 @@ The module installs `/data/adb/service.d/ospl-fix.sh`. It corrects the spoofed s
 
 ## WebUI
 
-- **Check** – shows the real ROM SPL, the running system SPL, the vendor SPL, the Tricky Store value and a verdict.
-- **Apply fix** – runs the script immediately, without a reboot.
-- **Show log** – displays `/data/adb/OtaSplFix/fix.log`.
-- **🌐 language button** – switches the whole WebUI between English, German,
+- **Check** - shows the real ROM SPL, the running system SPL, the vendor SPL, the Tricky Store value and a verdict.
+- **Apply fix** - runs the script immediately, without a reboot.
+- **Show log** - displays `/data/adb/OtaSplFix/fix.log`.
+- **🌐 language button** - switches the whole WebUI between English, German,
   French, Spanish, Russian, Polish, Chinese, Danish, Finnish, Greek, Italian,
   Japanese, Dutch, Czech, Hindi, Arabic, Brazilian Portuguese and Indonesian. It
-  follows the system/WebView language by default and remembers a manual choice;
+  follows the system/WebView language by default and remembers a manual choice.
   **Auto (system)** restores automatic detection. The menu uses the shared
-  `webroot/i18n.js` helper; each module keeps its own dictionary. Arabic switches
+  `webroot/i18n.js` helper, each module keeps its own dictionary. Arabic switches
   the WebUI to right-to-left layout.
 
 There is deliberately no free date field: the date the OTA updater expects is always the real SPL from `/system/build.prop`. An incorrect higher date is exactly the problem this module fixes.
@@ -64,10 +64,10 @@ An **Action button** in the root app also runs the fix and the check directly.
 ## Notes
 
 - Safemode (`/data/adb/Box-Brain/safemode`) and the `skip` flag are respected.
-- With `skip`, the vendor SPL is left untouched; the system SPL is still corrected.
+- With `skip`, the vendor SPL is left untouched, the system SPL is still corrected.
 - If the system clock is badly wrong, the ROM SPL is used as the target automatically.
 - If another module runs after `ospl-fix.sh` and spoofs again, the execution order needs to be checked.
-- This module does **not** replace Integrity Box / Tricky Store – it only adds the correct system SPL.
+- This module does **not** replace Integrity Box / Tricky Store - it only adds the correct system SPL.
 
 ## Uninstallation
 
