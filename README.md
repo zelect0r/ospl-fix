@@ -6,6 +6,22 @@ A small root module for **Magisk / KernelSU / APatch** that makes the built-in O
 
 > **MMRL:** Please use [MMRL v34016](https://github.com/MMRLApp/MMRL/releases/tag/v34016) with [ZAMR](https://github.com/zelect0r/zamr) (MMRL base URL: https://zelect0r.github.io/zamr/). Other MMRL versions are currently broken.
 
+<details>
+<summary>Changelog: changes since v1.2</summary>
+
+### v2.0: WebUI overhaul - themes and 23 languages
+
+- Added a complete Material 3 theme system to the WebUI: **Dark**
+  (default), **Light** and **AMOLED** modes plus 16 accent colors (blue,
+  green, red, purple, orange, cyan, pink, yellow, teal, indigo, slate,
+  lime, brown, magenta, mint, crimson). They tint buttons, menus,
+  highlights and scrollbars; the mode and accent choices are remembered.
+- Extended the WebUI language list to 23 languages (added Korean, Turkish,
+  Swedish, Norwegian and Ukrainian). Every label, message and verdict is
+  translated, including the new theme and accent menus.
+
+</details>
+
 ## What is it for?
 
 Modules such as Integrity Box, Play Integrity Fix/Fork or Tricky add-ons set
@@ -42,7 +58,7 @@ The module installs `/data/adb/service.d/ospl-fix.sh`. It corrects the spoofed s
 
 ## Installation
 
-1. Install `ospl-fix.zip` with your root module manager.
+1. Download the module ZIP from the latest release (for example `ospl-fix-v2.0.zip`) and install it with your root module manager.
 2. Reboot (the script is also applied once during installation).
 3. Open the module in your root app → **WebUI** → **Check**.
 
@@ -51,13 +67,20 @@ The module installs `/data/adb/service.d/ospl-fix.sh`. It corrects the spoofed s
 - **Check** - shows the real ROM SPL, the running system SPL, the vendor SPL, the Tricky Store value and a verdict.
 - **Apply fix** - runs the script immediately, without a reboot.
 - **Show log** - displays `/data/adb/OtaSplFix/fix.log`.
-- **🌐 language button** - switches the whole WebUI between English, German,
-  French, Spanish, Russian, Polish, Chinese, Danish, Finnish, Greek, Italian,
-  Japanese, Dutch, Czech, Hindi, Arabic, Brazilian Portuguese and Indonesian. It
-  follows the system/WebView language by default and remembers a manual choice.
+- **🌐 language button** - switches the whole WebUI between 23 languages:
+  English, German, French, Spanish, Russian, Polish, Chinese, Danish, Finnish,
+  Greek, Italian, Japanese, Dutch, Czech, Hindi, Arabic, Brazilian Portuguese,
+  Indonesian, Korean, Turkish, Swedish, Norwegian and Ukrainian. It follows the
+  system/WebView language by default and remembers a manual choice.
   **Auto (system)** restores automatic detection. The menu uses the shared
   `webroot/i18n.js` helper, each module keeps its own dictionary. Arabic switches
   the WebUI to right-to-left layout.
+- **🌙 theme button** - switches between **Dark** (default), **Light** and
+  **AMOLED** modes. The choice is remembered.
+- **🎨 accent button** - picks one of 16 accent colors (blue, green, red,
+  purple, orange, cyan, pink, yellow, teal, indigo, slate, lime, brown,
+  magenta, mint, crimson) that tint buttons, menus and highlights. The choice
+  is remembered.
 
 There is deliberately no free date field: the date the OTA updater expects is always the real SPL from `/system/build.prop`. An incorrect higher date is exactly the problem this module fixes.
 
@@ -81,11 +104,11 @@ Disable or remove the module in your root manager. The `ospl-fix.sh` file in `se
 ./build.sh
 ```
 
-This creates `ospl-fix.zip` containing `module.prop`, `customize.sh`, `uninstall.sh`, `action.sh`, `scripts/` and `webroot/`.
+This creates `ospl-fix.zip` containing `module.prop`, `customize.sh`, `uninstall.sh`, `action.sh`, `scripts/` and `webroot/`. Releases are published as versioned copies, e.g. `ospl-fix-v2.0.zip`.
 
 ## Support
 
-If you find ZAMR useful and would like to support its development and maintenance, you can support me on Ko-fi.
+If you find this module useful and would like to support its development and maintenance, you can support me on Ko-fi.
 
 [☕️ Support zelect0r/ospl-fix on Ko-fi](https://ko-fi.com/zelect0r)
 

@@ -5,37 +5,190 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ospl-fix</title>
 <style>
-  :root { color-scheme: dark; --bg:#111318; --card:#1b1e25; --line:#2c3039; --fg:#e8eaf0; --muted:#9aa1ae; --ok:#4ade80; --bad:#f87171; --warn:#fbbf24; --accent:#60a5fa; }
-  * { box-sizing:border-box; }
-  body { margin:0; padding:16px; background:var(--bg); color:var(--fg); font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
-  h1 { margin:0 0 4px; font-size:20px; }
-  .top { display:flex; gap:10px; align-items:flex-start; }
-  .brand { flex:1; min-width:0; }
-  .sub { color:var(--muted); margin-bottom:16px; }
-  .langbar { position:relative; flex:0 0 auto; margin-left:auto; }
-  #btnLang { background:#303645; color:var(--fg); font-size:13px; padding:7px 10px; white-space:nowrap; }
-  .langmenu { position:absolute; right:0; top:calc(100% + 6px); z-index:20; background:#1b1e25; border:1px solid #2c3039; border-radius:8px; padding:6px; min-width:170px; max-height:60vh; overflow:auto; box-shadow:0 6px 20px rgba(0,0,0,.55); }
-  .langmenu[hidden] { display:none!important; }
-  .langmenu button { display:block; width:100%; text-align:left; background:transparent; color:var(--fg); padding:7px 10px; font-size:13px; border-radius:5px; font-weight:400; }
-  .langmenu button:hover { background:#2c3039; }
-  .langmenu button.active { background:var(--accent); color:#07111f; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; }
-  .row { display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-bottom:1px solid var(--line); }
-  .row:last-child { border-bottom:0; }
-  .key { color:var(--muted); }
-  .val { font-family:ui-monospace,monospace; text-align:right; word-break:break-all; }
-  .verdict { margin-top:10px; padding:10px 12px; border-radius:8px; font-weight:600; }
-  .verdict.ok { background:rgba(74,222,128,.15); color:var(--ok); }
-  .verdict.bad { background:rgba(248,113,113,.15); color:var(--bad); }
-  .verdict.warn { background:rgba(251,191,36,.15); color:var(--warn); }
-  .buttons { display:flex; flex-wrap:wrap; gap:8px; }
-  button { border:0; border-radius:8px; padding:10px 14px; background:var(--accent); color:#07111f; font-weight:700; cursor:pointer; }
-  button.secondary { background:#303645; color:var(--fg); }
-  button:disabled { opacity:.5; cursor:default; }
-  pre { white-space:pre-wrap; word-break:break-all; max-height:260px; overflow:auto; background:#0d0f13; border-radius:8px; padding:10px; margin:10px 0 0; font:12px/1.45 ui-monospace,monospace; }
-  #toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); background:#333b4b; padding:10px 16px; border-radius:999px; opacity:0; transition:.25s; pointer-events:none; z-index:9; }
-  #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
-  .hint { color:var(--muted); font-size:12px; }
+  body[data-accent="blue"]{--seed:#4a8fe7;--accent:#4a8fe7;--accent-soft:rgba(74,143,231,.14);--accent-border:rgba(74,143,231,.32);--accent-ink:#1b4f8f}
+  body[data-accent="green"]{--seed:#43b581;--accent:#43b581;--accent-soft:rgba(67,181,129,.14);--accent-border:rgba(67,181,129,.32);--accent-ink:#1e6b4c}
+  body[data-accent="red"]{--seed:#e3594f;--accent:#e3594f;--accent-soft:rgba(227,89,79,.14);--accent-border:rgba(227,89,79,.32);--accent-ink:#8f241d}
+  body[data-accent="purple"]{--seed:#9b6fd6;--accent:#9b6fd6;--accent-soft:rgba(155,111,214,.14);--accent-border:rgba(155,111,214,.32);--accent-ink:#5c2f96}
+  body[data-accent="orange"]{--seed:#ee8b2d;--accent:#ee8b2d;--accent-soft:rgba(238,139,45,.14);--accent-border:rgba(238,139,45,.32);--accent-ink:#91450c}
+  body[data-accent="cyan"]{--seed:#31b6c9;--accent:#31b6c9;--accent-soft:rgba(49,182,201,.14);--accent-border:rgba(49,182,201,.32);--accent-ink:#0e5e6a}
+  body[data-accent="pink"]{--seed:#e5659b;--accent:#e5659b;--accent-soft:rgba(229,101,155,.14);--accent-border:rgba(229,101,155,.32);--accent-ink:#93204f}
+  body[data-accent="yellow"]{--seed:#e9c031;--accent:#e9c031;--accent-soft:rgba(233,192,49,.14);--accent-border:rgba(233,192,49,.32);--accent-ink:#7a5d08}
+  body[data-accent="teal"]{--seed:#26b2a3;--accent:#26b2a3;--accent-soft:rgba(38,178,163,.14);--accent-border:rgba(38,178,163,.32);--accent-ink:#075e57}
+  body[data-accent="indigo"]{--seed:#5b7bd6;--accent:#5b7bd6;--accent-soft:rgba(91,123,214,.14);--accent-border:rgba(91,123,214,.32);--accent-ink:#26387f}
+  body[data-accent="slate"]{--seed:#6d83a0;--accent:#6d83a0;--accent-soft:rgba(109,131,160,.14);--accent-border:rgba(109,131,160,.32);--accent-ink:#333f52}
+  body[data-accent="lime"]{--seed:#9dc036;--accent:#9dc036;--accent-soft:rgba(157,192,54,.14);--accent-border:rgba(157,192,54,.32);--accent-ink:#546a0a}
+  body[data-accent="brown"]{--seed:#b47a52;--accent:#b47a52;--accent-soft:rgba(180,122,82,.14);--accent-border:rgba(180,122,82,.32);--accent-ink:#6b3a1d}
+  body[data-accent="magenta"]{--seed:#c64f9e;--accent:#c64f9e;--accent-soft:rgba(198,79,158,.14);--accent-border:rgba(198,79,158,.32);--accent-ink:#7a1758}
+  body[data-accent="mint"]{--seed:#3ecfa6;--accent:#3ecfa6;--accent-soft:rgba(62,207,166,.14);--accent-border:rgba(62,207,166,.32);--accent-ink:#0e6b52}
+  body[data-accent="crimson"]{--seed:#d94f6c;--accent:#d94f6c;--accent-soft:rgba(217,79,108,.14);--accent-border:rgba(217,79,108,.32);--accent-ink:#8a1429}
+
+  /* Material 3 color roles derived from mode + accent seed. */
+  body{
+    --seed:#7894b8;--accent:#7894b8;--accent-ink:#3d5f85;
+    --md-surface:#141619;--md-on-surface:#e6e2e8;
+    --md-surface-variant:#2c3037;--md-on-surface-variant:#c4c7ce;
+    --md-surface-container:#1d2024;--md-surface-container-high:#262a30;
+    --md-outline:#7a7d82;--md-outline-variant:#383c42;
+    --md-shadow:rgba(0,0,0,.32);--md-scrim:rgba(0,0,0,.65);
+    --md-primary:#a8bacf;--md-primary:color-mix(in srgb,var(--seed) 76%,#ffffff);
+    --md-on-primary:#0d131a;
+    --md-primary-container:#2b3440;--md-primary-container:color-mix(in srgb,var(--seed) 24%,#1d2024);
+    --md-on-primary-container:#dce6f3;--md-on-primary-container:color-mix(in srgb,var(--seed) 62%,#ffffff);
+    --md-ok:#81c995;--md-ok-bg:#1b3822;
+    --md-warn:#fdd663;--md-warn-bg:#382f1b;
+    --md-error:#f28b82;--md-on-error:#3b0907;
+    --md-error-container:#5c191a;--md-on-error-container:#ffd9d6;
+    font:14px/1.5 system-ui,sans-serif;margin:0;padding:14px;
+    background:var(--md-surface);color:var(--md-on-surface);
+    max-width:100%;overflow-x:hidden;
+  }
+  body[data-theme="light"]{
+    --md-surface:#fbf9fc;--md-on-surface:#1c1b1f;
+    --md-surface-variant:#e5dfe9;--md-on-surface-variant:#49454f;
+    --md-surface-container:#f3eff6;--md-surface-container-high:#ebe6ef;
+    --md-outline:#79747e;--md-outline-variant:#cac4d0;
+    --md-shadow:rgba(28,27,31,.12);--md-scrim:rgba(28,27,31,.42);
+    --md-primary:var(--accent-ink);--md-primary:color-mix(in srgb,var(--seed) 55%,#1c1b1f);
+    --md-on-primary:#ffffff;
+    --md-primary-container:#e6eef7;--md-primary-container:color-mix(in srgb,var(--seed) 16%,#ffffff);
+    --md-on-primary-container:var(--accent-ink);--md-on-primary-container:color-mix(in srgb,var(--seed) 38%,#1c1b1f);
+    --md-ok:#137333;--md-ok-bg:#e6f4ea;
+    --md-warn:#9a5500;--md-warn-bg:#fef7e0;
+    --md-error:#c5221f;--md-on-error:#ffffff;
+    --md-error-container:#fce8e6;--md-on-error-container:#8c1d18;
+  }
+  body[data-theme="amoled"]{
+    --md-surface:#000000;--md-on-surface:#e6e1e5;
+    --md-surface-variant:#1c1e23;--md-on-surface-variant:#c4c7ce;
+    --md-surface-container:#0c0d0f;--md-surface-container-high:#16181c;
+    --md-outline:#5f6368;--md-outline-variant:#2a2d32;
+    --md-shadow:rgba(0,0,0,.70);--md-scrim:rgba(0,0,0,.85);
+    --md-primary-container:#1f2630;--md-primary-container:color-mix(in srgb,var(--seed) 22%,#0c0d0f);
+    --md-on-primary-container:#dce6f3;--md-on-primary-container:color-mix(in srgb,var(--seed) 64%,#ffffff);
+    --md-ok:#81c995;--md-ok-bg:#0d2a13;
+    --md-warn:#fdd663;--md-warn-bg:#2b2418;
+    --md-error:#f28b82;--md-on-error:#3b0907;
+    --md-error-container:#4a1314;--md-on-error-container:#ffd9d6;
+  }
+
+  body{transition:background-color .25s ease,color .25s ease}
+
+  .top{display:flex;gap:10px;align-items:flex-start}
+  .brand{flex:1;min-width:0}
+  h1{font-size:20px;margin:0 0 4px;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .sub{color:var(--md-on-surface-variant);margin-bottom:14px;overflow-wrap:anywhere}
+
+  .langbar{position:relative;flex:0 0 auto;margin-left:auto;
+           display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .langwrap,.themewrap,.accentwrap{position:relative}
+  #btnTheme,#btnLang,#btnAccent{
+    background:var(--md-surface-container-high);color:var(--md-on-surface);
+    border:1px solid var(--md-outline-variant);border-radius:999px;
+    min-height:34px;padding:6px 12px;font-size:13px;font-weight:500;
+    white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+  #btnTheme:hover:not([disabled]),#btnLang:hover:not([disabled]),#btnAccent:hover:not([disabled]){
+    background:color-mix(in srgb,var(--md-on-surface) 8%,var(--md-surface-container-high))}
+  #btnTheme .mini-icon,#btnLang .mini-icon,#btnAccent .mini-icon{display:inline-flex;
+             align-items:center;justify-content:center}
+  #btnAccent::after{content:"";width:9px;height:9px;border-radius:50%;
+                    background:var(--accent,#7894b8);margin-left:1px;
+                    box-shadow:0 0 0 1px var(--md-outline-variant)}
+  .langmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;
+            background:var(--md-surface-container-high);color:var(--md-on-surface);
+            border:1px solid var(--md-outline-variant);border-radius:14px;
+            padding:6px;min-width:170px;max-height:60vh;overflow:auto;
+            box-shadow:0 8px 24px var(--md-shadow)}
+  .langmenu[hidden]{display:none!important}
+  .langmenu button{display:block;width:100%;min-height:36px;text-align:center;
+                   background:transparent;color:inherit;border-radius:8px;
+                   padding:7px 10px;font-size:13px;font-weight:500}
+  .langmenu button:hover:not([disabled]){
+    background:color-mix(in srgb,var(--md-on-surface) 8%,transparent)}
+  .langmenu button.active{background:var(--md-primary-container);color:var(--md-on-primary-container);
+                          font-weight:600}
+  #accentMenu button{display:flex;align-items:center;gap:8px;text-align:left}
+  .menu-dot{width:10px;height:10px;flex:0 0 10px;border-radius:50%;
+            background:#7894b8;box-shadow:0 0 0 1px var(--md-outline)}
+  .menu-dot[data-accent="blue"]{background:#4a8fe7}
+  .menu-dot[data-accent="green"]{background:#43b581}
+  .menu-dot[data-accent="red"]{background:#e3594f}
+  .menu-dot[data-accent="purple"]{background:#9b6fd6}
+  .menu-dot[data-accent="orange"]{background:#ee8b2d}
+  .menu-dot[data-accent="cyan"]{background:#31b6c9}
+  .menu-dot[data-accent="pink"]{background:#e5659b}
+  .menu-dot[data-accent="yellow"]{background:#e9c031}
+  .menu-dot[data-accent="teal"]{background:#26b2a3}
+  .menu-dot[data-accent="indigo"]{background:#5b7bd6}
+  .menu-dot[data-accent="slate"]{background:#6d83a0}
+  .menu-dot[data-accent="lime"]{background:#9dc036}
+  .menu-dot[data-accent="brown"]{background:#b47a52}
+  .menu-dot[data-accent="magenta"]{background:#c64f9e}
+  .menu-dot[data-accent="mint"]{background:#3ecfa6}
+  .menu-dot[data-accent="crimson"]{background:#d94f6c}
+  .menu-check{margin-left:auto;opacity:0;font-weight:800}
+  #accentMenu button.active .menu-check{opacity:1}
+
+  button{background:var(--md-primary-container);color:var(--md-on-primary-container);
+         border:0;border-radius:999px;padding:12px 20px;cursor:pointer;
+         max-width:100%;white-space:normal;line-height:1.3;font-size:14px;font-weight:600;
+         text-align:center;min-height:46px;
+         transition:background-color .16s ease,filter .16s ease,transform .12s ease}
+  button:hover:not([disabled]){filter:brightness(1.06);
+    background:color-mix(in srgb,var(--md-on-primary-container) 8%,var(--md-primary-container))}
+  button:active:not([disabled]){transform:scale(.99)}
+  button:disabled{opacity:.5;cursor:default}
+  button:focus-visible{outline:2px solid var(--md-primary);outline-offset:2px}
+  button.secondary{background:var(--md-surface-variant);color:var(--md-on-surface)}
+  button.secondary:hover:not([disabled]){filter:brightness(1.08);
+    background:color-mix(in srgb,var(--md-on-surface) 8%,var(--md-surface-variant))}
+
+  .card{background:var(--md-surface-container);border:1px solid var(--md-outline-variant);
+        color:var(--md-on-surface);border-radius:16px;padding:16px;margin-bottom:12px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+       padding:5px 0;border-bottom:1px solid var(--md-outline-variant)}
+  .row:last-child{border-bottom:0}
+  .key{color:var(--md-on-surface-variant);flex:0 0 auto;white-space:nowrap}
+  .val{font-family:ui-monospace,monospace;text-align:right;overflow-wrap:anywhere;min-width:0}
+  .verdict{margin-top:12px;padding:10px 12px;border-radius:12px;font-weight:600;
+           color:var(--md-on-surface-variant)}
+  .verdict.ok{background:var(--md-ok-bg);color:var(--md-ok)}
+  .verdict.bad{background:var(--md-error-container);color:var(--md-on-error-container)}
+  .verdict.warn{background:var(--md-warn-bg);color:var(--md-warn)}
+  .buttons{display:flex;flex-wrap:wrap;gap:10px}
+  .hint{color:var(--md-on-surface-variant);font-size:13px;font-weight:500;margin-bottom:8px}
+  pre{white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto;
+      background:var(--md-surface-container-high);border:1px solid var(--md-outline-variant);
+      border-radius:12px;padding:10px;margin:10px 0 0;
+      font:12px/1.45 ui-monospace,monospace;color:var(--md-on-surface)}
+  #toast{position:fixed;left:50%;bottom:18px;z-index:30;
+         transform:translate(-50%,12px);opacity:0;pointer-events:none;
+         max-width:min(92vw,520px);padding:10px 16px;border-radius:12px;
+         background:var(--md-surface-container-high);border:1px solid var(--md-outline-variant);
+         color:var(--md-on-surface);box-shadow:0 8px 24px var(--md-shadow);
+         overflow-wrap:anywhere;transition:opacity .18s ease,transform .18s ease}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:600px){
+    body{max-width:820px;margin:0 auto;padding:20px;font-size:16px;line-height:1.55}
+    h1{font-size:24px}
+    button{font-size:15px;min-height:48px}
+    .card{padding:20px;border-radius:20px}
+  }
+  @media (max-width:420px){
+    body{padding:10px}
+    button{min-height:44px;font-size:13px}
+    .card{padding:14px;border-radius:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--seed) 35%,var(--md-surface-container-high));
+    border-radius:999px;border:2px solid transparent;background-clip:content-box}
+  ::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--seed) 55%,var(--md-surface-container-high));
+    border-radius:999px;border:2px solid transparent;background-clip:content-box}
+  *{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--seed) 35%,var(--md-surface-container-high)) transparent}
 </style>
 </head>
 <body>
@@ -45,8 +198,18 @@
     <div class="sub" data-i18n="sub">Checks whether an integrity module has set the system SPL to an incorrect date.</div>
   </div>
   <div class="langbar">
-    <button class="secondary" id="btnLang" type="button" aria-haspopup="true" aria-expanded="false">🌐 EN</button>
-    <div id="langMenu" class="langmenu" hidden></div>
+    <div class="langwrap">
+      <button class="sec" id="btnLang" type="button" aria-haspopup="true" aria-expanded="false">🌐 EN</button>
+      <div id="langMenu" class="langmenu" hidden></div>
+    </div>
+    <div class="themewrap">
+      <button class="sec" id="btnTheme" type="button" aria-haspopup="true" aria-expanded="false">🌙 Dark</button>
+      <div id="themeMenu" class="langmenu" hidden></div>
+    </div>
+    <div class="accentwrap">
+      <button class="sec" id="btnAccent" type="button" aria-haspopup="true" aria-expanded="false">🎨 Blue</button>
+      <div id="accentMenu" class="langmenu" hidden></div>
+    </div>
   </div>
 </div>
 
@@ -78,287 +241,712 @@
 <script src="i18n.js"></script>
 <script>
 const I18N = {
-en:{
- sub:`Checks whether an integrity module has set the system SPL to an incorrect date.`, lang:`Language`, auto:`Auto (system)`,
- check:`Check`, fix:`Apply fix`, log:`Show log`, notChecked:`Not checked yet.`,
- real:`Real ROM SPL`, system:`Running system SPL`, vendor:`Vendor SPL`, tricky:`Tricky Store`, service:`service.d script`, flags:`Safemode / skip`,
- hint:`The system SPL must match the real ROM SPL. The vendor SPL and Tricky Store may be higher - they are only for Play Integrity.`,
- resultHere:`Result appears here.`, failed:`Check failed`, fixOk:`Fix applied`, fixFail:`Fix failed`,
- error:`Error`, shellErr:`WebUI shell API unavailable`, noLog:`(no log available)`, empty:`(empty)`, timeout:`Timeout`,
- okPrefix:`OK - `, blockedPrefix:`OTA blocked - `, warnService:` Warning: service.d script is missing!`, noResult:`No result.`,
- textOk:`System SPL matches the ROM SPL - OTA should work.`, textBlocked:`System SPL differs from the ROM SPL - OTA may be rejected as a downgrade.`
-},
-de:{
- sub:`Prüft, ob ein Integritätsmodul die System-SPL auf ein falsches Datum gesetzt hat.`, lang:`Sprache`, auto:`Automatisch (System)`,
- check:`Prüfen`, fix:`Fix anwenden`, log:`Log anzeigen`, notChecked:`Noch nicht geprüft.`,
- real:`Echte ROM-SPL`, system:`Laufende System-SPL`, vendor:`Vendor-SPL`, tricky:`Tricky Store`, service:`service.d-Skript`, flags:`Safemode / skip`,
- hint:`Die System-SPL muss der echten ROM-SPL entsprechen. Vendor-SPL und Tricky Store dürfen höher sein - sie dienen nur Play Integrity.`,
- resultHere:`Ergebnis erscheint hier.`, failed:`Prüfung fehlgeschlagen`, fixOk:`Fix angewendet`, fixFail:`Fix fehlgeschlagen`,
- error:`Fehler`, shellErr:`WebUI-Shell-API nicht verfügbar`, noLog:`(kein Log verfügbar)`, empty:`(leer)`, timeout:`Zeitüberschreitung`,
- okPrefix:`OK - `, blockedPrefix:`OTA blockiert - `, warnService:` Warnung: service.d-Skript fehlt!`, noResult:`Kein Ergebnis.`,
- textOk:`System-SPL entspricht der ROM-SPL - OTA sollte funktionieren.`, textBlocked:`System-SPL weicht von der ROM-SPL ab - OTA könnte als Downgrade abgelehnt werden.`
-},
-fr:{
- sub:`Vérifie si un module d'intégrité a fixé la SPL système à une date incorrecte.`, lang:`Langue`, auto:`Auto (système)`,
- check:`Vérifier`, fix:`Appliquer le correctif`, log:`Afficher le journal`, notChecked:`Pas encore vérifié.`,
- real:`Vraie SPL ROM`, system:`SPL système active`, vendor:`SPL vendor`, tricky:`Tricky Store`, service:`Script service.d`, flags:`Safemode / skip`,
- hint:`La SPL système doit correspondre à la vraie SPL ROM. La SPL vendor et Tricky Store peuvent être plus élevées - elles servent uniquement à Play Integrity.`,
- resultHere:`Le résultat apparaît ici.`, failed:`Vérification échouée`, fixOk:`Correctif appliqué`, fixFail:`Échec du correctif`,
- error:`Erreur`, shellErr:`API shell WebUI indisponible`, noLog:`(aucun journal disponible)`, empty:`(vide)`, timeout:`Délai dépassé`,
- okPrefix:`OK - `, blockedPrefix:`OTA bloqué - `, warnService:` Attention : script service.d manquant !`, noResult:`Aucun résultat.`,
- textOk:`La SPL système correspond à la SPL ROM - l'OTA devrait fonctionner.`, textBlocked:`La SPL système diffère de la SPL ROM - l'OTA peut être rejeté comme rétrogradation.`
-},
-es:{
- sub:`Comprueba si un módulo de integridad ha puesto la SPL del sistema en una fecha incorrecta.`, lang:`Idioma`, auto:`Automático (sistema)`,
- check:`Comprobar`, fix:`Aplicar corrección`, log:`Ver registro`, notChecked:`Aún no comprobado.`,
- real:`SPL real de la ROM`, system:`SPL del sistema en uso`, vendor:`SPL del vendor`, tricky:`Tricky Store`, service:`Script service.d`, flags:`Safemode / skip`,
- hint:`La SPL del sistema debe coincidir con la SPL real de la ROM. La SPL del vendor y Tricky Store pueden ser superiores - solo sirven para Play Integrity.`,
- resultHere:`El resultado aparece aquí.`, failed:`Comprobación fallida`, fixOk:`Corrección aplicada`, fixFail:`Falló la corrección`,
- error:`Error`, shellErr:`API shell de WebUI no disponible`, noLog:`(no hay registro disponible)`, empty:`(vacío)`, timeout:`Tiempo de espera agotado`,
- okPrefix:`OK - `, blockedPrefix:`OTA bloqueado - `, warnService:` Aviso: falta el script service.d`, noResult:`Sin resultado.`,
- textOk:`La SPL del sistema coincide con la SPL de la ROM - la OTA debería funcionar.`, textBlocked:`La SPL del sistema difiere de la SPL de la ROM - la OTA puede rechazarse como downgrade.`
-},
-ru:{
- sub:`Проверяет, установил ли модуль целостности неверную дату SPL системы.`, lang:`Язык`, auto:`Авто (системный)`,
- check:`Проверить`, fix:`Применить исправление`, log:`Показать журнал`, notChecked:`Ещё не проверено.`,
- real:`Реальная SPL ROM`, system:`Текущая SPL системы`, vendor:`SPL вендора`, tricky:`Tricky Store`, service:`Скрипт service.d`, flags:`Safemode / skip`,
- hint:`SPL системы должна совпадать с реальной SPL ROM. SPL вендора и Tricky Store могут быть выше - они нужны только для Play Integrity.`,
- resultHere:`Результат появится здесь.`, failed:`Проверка не удалась`, fixOk:`Исправление применено`, fixFail:`Ошибка исправления`,
- error:`Ошибка`, shellErr:`Shell API WebUI недоступен`, noLog:`(журнал недоступен)`, empty:`(пусто)`, timeout:`Превышено время ожидания`,
- okPrefix:`OK - `, blockedPrefix:`OTA заблокирован - `, warnService:` Внимание: скрипт service.d отсутствует!`, noResult:`Нет результата.`,
- textOk:`SPL системы совпадает с SPL ROM - OTA должен работать.`, textBlocked:`SPL системы отличается от SPL ROM - OTA может быть отклонён как понижение версии.`
-},
-pl:{
- sub:`Sprawdza, czy moduł integralności ustawił błędną datę SPL systemu.`, lang:`Język`, auto:`Automatycznie (systemowy)`,
- check:`Sprawdź`, fix:`Zastosuj poprawkę`, log:`Pokaż log`, notChecked:`Jeszcze nie sprawdzono.`,
- real:`Prawdziwe SPL ROM`, system:`Aktualne SPL systemu`, vendor:`SPL vendora`, tricky:`Tricky Store`, service:`Skrypt service.d`, flags:`Safemode / skip`,
- hint:`SPL systemu musi odpowiadać prawdziwemu SPL ROM. SPL vendora i Tricky Store mogą być wyższe - służą tylko do Play Integrity.`,
- resultHere:`Wynik pojawi się tutaj.`, failed:`Sprawdzanie nie powiodło się`, fixOk:`Poprawka zastosowana`, fixFail:`Poprawka nie powiodła się`,
- error:`Błąd`, shellErr:`API powłoki WebUI niedostępne`, noLog:`(brak dostępnego logu)`, empty:`(puste)`, timeout:`Przekroczono czas oczekiwania`,
- okPrefix:`OK - `, blockedPrefix:`OTA zablokowany - `, warnService:` Uwaga: brak skryptu service.d!`, noResult:`Brak wyniku.`,
- textOk:`SPL systemu odpowiada SPL ROM - OTA powinien działać.`, textBlocked:`SPL systemu różni się od SPL ROM - OTA może zostać odrzucony jako downgrade.`
-},
-zh:{
- sub:`检查完整性模块是否把系统 SPL 设成了错误日期。`, lang:`语言`, auto:`自动（系统）`,
- check:`检查`, fix:`应用修复`, log:`显示日志`, notChecked:`尚未检查。`,
- real:`真实 ROM SPL`, system:`当前系统 SPL`, vendor:`Vendor SPL`, tricky:`Tricky Store`, service:`service.d 脚本`, flags:`Safemode / skip`,
- hint:`系统 SPL 必须与真实 ROM SPL 一致。Vendor SPL 和 Tricky Store 可以更高 - 它们只用于 Play Integrity。`,
- resultHere:`结果显示在这里。`, failed:`检查失败`, fixOk:`修复已应用`, fixFail:`修复失败`,
- error:`错误`, shellErr:`WebUI Shell API 不可用`, noLog:`(无可用日志)`, empty:`(空)`, timeout:`超时`,
- okPrefix:`OK - `, blockedPrefix:`OTA 已阻止 - `, warnService:` 警告：缺少 service.d 脚本！`, noResult:`无结果。`,
- textOk:`系统 SPL 与 ROM SPL 一致 - OTA 应该可用。`, textBlocked:`系统 SPL 与 ROM SPL 不一致 - OTA 可能因降级被拒绝。`
-},
-da:{
- sub:`Tjekker, om et integritetsmodul har sat system-SPL til en forkert dato.`, lang:`Sprog`, auto:`Automatisk (system)`,
- check:`Tjek`, fix:`Anvend rettelse`, log:`Vis log`, notChecked:`Ikke tjekket endnu.`,
- real:`Rigtig ROM-SPL`, system:`Kørende system-SPL`, vendor:`Vendor-SPL`, tricky:`Tricky Store`, service:`service.d-script`, flags:`Safemode / skip`,
- hint:`System-SPL skal matche den rigtige ROM-SPL. Vendor-SPL og Tricky Store må gerne være højere - de bruges kun til Play Integrity.`,
- resultHere:`Resultatet vises her.`, failed:`Tjek mislykkedes`, fixOk:`Rettelse anvendt`, fixFail:`Rettelse mislykkedes`,
- error:`Fejl`, shellErr:`WebUI-shell-API ikke tilgængelig`, noLog:`(ingen log tilgængelig)`, empty:`(tom)`, timeout:`Tidsudløb`,
- okPrefix:`OK - `, blockedPrefix:`OTA blokeret - `, warnService:` Advarsel: service.d-script mangler!`, noResult:`Intet resultat.`,
- textOk:`System-SPL matcher ROM-SPL - OTA burde virke.`, textBlocked:`System-SPL afviger fra ROM-SPL - OTA kan afvises som downgrade.`
-},
-fi:{
- sub:`Tarkistaa, onko integriteettimoduuli asettanut järjestelmän SPL:n väärään päivämäärään.`, lang:`Kieli`, auto:`Automaattinen (järjestelmä)`,
- check:`Tarkista`, fix:`Käytä korjausta`, log:`Näytä loki`, notChecked:`Ei vielä tarkistettu.`,
- real:`Todellinen ROM-SPL`, system:`Käynnissä oleva järjestelmän SPL`, vendor:`Vendor-SPL`, tricky:`Tricky Store`, service:`service.d-skripti`, flags:`Safemode / skip`,
- hint:`Järjestelmän SPL:n täytyy vastata todellista ROM-SPL:ää. Vendor-SPL ja Tricky Store voivat olla korkeampia - ne ovat vain Play Integrityä varten.`,
- resultHere:`Tulos näkyy täällä.`, failed:`Tarkistus epäonnistui`, fixOk:`Korjaus käytetty`, fixFail:`Korjaus epäonnistui`,
- error:`Virhe`, shellErr:`WebUI-shell-API ei käytettävissä`, noLog:`(ei lokia saatavilla)`, empty:`(tyhjä)`, timeout:`Aikakatkaisu`,
- okPrefix:`OK - `, blockedPrefix:`OTA estetty - `, warnService:` Varoitus: service.d-skripti puuttuu!`, noResult:`Ei tulosta.`,
- textOk:`Järjestelmän SPL vastaa ROM-SPL:ää - OTA:n pitäisi toimia.`, textBlocked:`Järjestelmän SPL poikkeaa ROM-SPL:stä - OTA voidaan hylätä alennuksena.`
-},
-el:{
- sub:`Ελέγχει αν μια μονάδα ακεραιότητας έχει ορίσει λάθος ημερομηνία SPL συστήματος.`, lang:`Γλώσσα`, auto:`Αυτόματα (σύστημα)`,
- check:`Έλεγχος`, fix:`Εφαρμογή διόρθωσης`, log:`Εμφάνιση καταγραφής`, notChecked:`Δεν ελέγχθηκε ακόμη.`,
- real:`Πραγματικό SPL ROM`, system:`Τρέχον SPL συστήματος`, vendor:`SPL vendor`, tricky:`Tricky Store`, service:`Σενάριο service.d`, flags:`Safemode / skip`,
- hint:`Το SPL συστήματος πρέπει να ταιριάζει με το πραγματικό SPL ROM. Το SPL vendor και το Tricky Store μπορεί να είναι υψηλότερα - χρησιμεύουν μόνο στο Play Integrity.`,
- resultHere:`Το αποτέλεσμα εμφανίζεται εδώ.`, failed:`Ο έλεγχος απέτυχε`, fixOk:`Η διόρθωση εφαρμόστηκε`, fixFail:`Η διόρθωση απέτυχε`,
- error:`Σφάλμα`, shellErr:`Το API shell του WebUI δεν είναι διαθέσιμο`, noLog:`(δεν υπάρχει καταγραφή)`, empty:`(κενό)`, timeout:`Λήξη χρόνου`,
- okPrefix:`OK - `, blockedPrefix:`OTA μπλοκαρισμένο - `, warnService:` Προειδοποίηση: λείπει το σενάριο service.d!`, noResult:`Κανένα αποτέλεσμα.`,
- textOk:`Το SPL συστήματος ταιριάζει με το SPL ROM - το OTA θα πρέπει να λειτουργεί.`, textBlocked:`Το SPL συστήματος διαφέρει από το SPL ROM - το OTA μπορεί να απορριφθεί ως υποβάθμιση.`
-},
-it:{
- sub:`Controlla se un modulo di integrità ha impostato una data SPL di sistema errata.`, lang:`Lingua`, auto:`Automatico (sistema)`,
- check:`Controlla`, fix:`Applica correzione`, log:`Mostra log`, notChecked:`Non ancora controllato.`,
- real:`Vera SPL ROM`, system:`SPL di sistema attiva`, vendor:`SPL vendor`, tricky:`Tricky Store`, service:`Script service.d`, flags:`Safemode / skip`,
- hint:`La SPL di sistema deve corrispondere alla vera SPL ROM. La SPL vendor e Tricky Store possono essere più alte - servono solo a Play Integrity.`,
- resultHere:`Il risultato appare qui.`, failed:`Controllo non riuscito`, fixOk:`Correzione applicata`, fixFail:`Correzione non riuscita`,
- error:`Errore`, shellErr:`API shell WebUI non disponibile`, noLog:`(nessun log disponibile)`, empty:`(vuoto)`, timeout:`Tempo scaduto`,
- okPrefix:`OK - `, blockedPrefix:`OTA bloccato - `, warnService:` Attenzione: manca lo script service.d!`, noResult:`Nessun risultato.`,
- textOk:`La SPL di sistema corrisponde alla SPL ROM - l'OTA dovrebbe funzionare.`, textBlocked:`La SPL di sistema differisce dalla SPL ROM - l'OTA può essere rifiutato come downgrade.`
-},
-ja:{
- sub:`整合性モジュールがシステム SPL を誤った日付に設定していないか確認します。`, lang:`言語`, auto:`自動（システム）`,
- check:`確認`, fix:`修正を適用`, log:`ログを表示`, notChecked:`まだ確認していません。`,
- real:`実際の ROM SPL`, system:`実行中のシステム SPL`, vendor:`Vendor SPL`, tricky:`Tricky Store`, service:`service.d スクリプト`, flags:`Safemode / skip`,
- hint:`システム SPL は実際の ROM SPL と一致する必要があります。Vendor SPL と Tricky Store は上位でも構いません - Play Integrity 専用です。`,
- resultHere:`結果はここに表示されます。`, failed:`確認に失敗しました`, fixOk:`修正を適用しました`, fixFail:`修正に失敗しました`,
- error:`エラー`, shellErr:`WebUI シェル API が利用できません`, noLog:`(利用できるログがありません)`, empty:`(空)`, timeout:`タイムアウト`,
- okPrefix:`OK - `, blockedPrefix:`OTA ブロック - `, warnService:` 警告: service.d スクリプトがありません!`, noResult:`結果がありません。`,
- textOk:`システム SPL が ROM SPL と一致しています - OTA は動作するはずです。`, textBlocked:`システム SPL が ROM SPL と異なります - OTA がダウングレードとして拒否される可能性があります。`
-},
-nl:{
- sub:`Controleert of een integriteitsmodule de systeem-SPL op een verkeerde datum heeft gezet.`, lang:`Taal`, auto:`Automatisch (systeem)`,
- check:`Controleren`, fix:`Correctie toepassen`, log:`Logboek tonen`, notChecked:`Nog niet gecontroleerd.`,
- real:`Echte ROM-SPL`, system:`Actuele systeem-SPL`, vendor:`Vendor-SPL`, tricky:`Tricky Store`, service:`service.d-script`, flags:`Safemode / skip`,
- hint:`De systeem-SPL moet overeenkomen met de echte ROM-SPL. De vendor-SPL en Tricky Store mogen hoger zijn - ze zijn alleen voor Play Integrity.`,
- resultHere:`Het resultaat verschijnt hier.`, failed:`Controle mislukt`, fixOk:`Correctie toegepast`, fixFail:`Correctie mislukt`,
- error:`Fout`, shellErr:`WebUI-shell-API niet beschikbaar`, noLog:`(geen logboek beschikbaar)`, empty:`(leeg)`, timeout:`Time-out`,
- okPrefix:`OK - `, blockedPrefix:`OTA geblokkeerd - `, warnService:` Waarschuwing: service.d-script ontbreekt!`, noResult:`Geen resultaat.`,
- textOk:`De systeem-SPL komt overeen met de ROM-SPL - OTA zou moeten werken.`, textBlocked:`De systeem-SPL wijkt af van de ROM-SPL - OTA kan als downgrade worden geweigerd.`
-},
-cs:{
- sub:`Kontroluje, zda modul integrity nenastavil systémové SPL na nesprávné datum.`, lang:`Jazyk`, auto:`Automaticky (systém)`,
- check:`Kontrolovat`, fix:`Použít opravu`, log:`Zobrazit protokol`, notChecked:`Zatím nekontrolováno.`,
- real:`Skutečné SPL ROM`, system:`Aktuální SPL systému`, vendor:`SPL vendora`, tricky:`Tricky Store`, service:`Skript service.d`, flags:`Safemode / skip`,
- hint:`SPL systému musí odpovídat skutečnému SPL ROM. SPL vendora a Tricky Store mohou být vyšší - slouží jen pro Play Integrity.`,
- resultHere:`Výsledek se zobrazí zde.`, failed:`Kontrola selhala`, fixOk:`Oprava použita`, fixFail:`Oprava selhala`,
- error:`Chyba`, shellErr:`Shell API WebUI není dostupné`, noLog:`(není dostupný protokol)`, empty:`(prázdné)`, timeout:`Časový limit`,
- okPrefix:`OK - `, blockedPrefix:`OTA zablokován - `, warnService:` Upozornění: chybí skript service.d!`, noResult:`Žádný výsledek.`,
- textOk:`SPL systému odpovídá SPL ROM - OTA by měl fungovat.`, textBlocked:`SPL systému se liší od SPL ROM - OTA může být odmítnut jako downgrade.`
-},
-hi:{
- sub:`जाँचता है कि किसी integrity मॉड्यूल ने सिस्टम SPL को गलत तारीख पर सेट तो नहीं किया।`,
- lang:`भाषा`,
- auto:`स्वतः (सिस्टम)`,
- check:`जाँचें`,
- fix:`फ़िक्स लागू करें`,
- log:`लॉग दिखाएँ`,
- notChecked:`अभी तक जाँच नहीं हुई।`,
- real:`वास्तविक ROM SPL`,
- system:`चल रहा सिस्टम SPL`,
- vendor:`वेंडर SPL`,
- tricky:`Tricky Store`,
- service:`service.d स्क्रिप्ट`,
- flags:`Safemode / skip`,
- hint:`सिस्टम SPL वास्तविक ROM SPL से मेल खाना चाहिए। वेंडर SPL और Tricky Store अधिक हो सकते हैं - वे सिर्फ़ Play Integrity के लिए हैं।`,
- resultHere:`परिणाम यहाँ दिखेगा।`,
- failed:`जाँच विफल`,
- fixOk:`फ़िक्स लागू हुआ`,
- fixFail:`फ़िक्स विफल`,
- error:`त्रुटि`,
- shellErr:`WebUI shell API उपलब्ध नहीं`,
- noLog:`(कोई लॉग नहीं)`,
- empty:`(ख़ाली)`,
- timeout:`टाइमआउट`,
- okPrefix:`OK - `,
- blockedPrefix:`OTA ब्लॉक - `,
- warnService:` चेतावनी: service.d स्क्रिप्ट गायब है!`,
- noResult:`कोई परिणाम नहीं।`,
- textOk:`सिस्टम SPL, ROM SPL से मेल खाता है - OTA काम करना चाहिए।`,
- textBlocked:`सिस्टम SPL, ROM SPL से अलग है - OTA को डाउनग्रेड के रूप में अस्वीकार किया जा सकता है।`,
-},
-ar:{
- sub:`يتحقق مما إذا كان أحد وحدات integrity قد ضبط SPL الخاص بالنظام على تاريخ غير صحيح.`,
- lang:`اللغة`,
- auto:`تلقائي (النظام)`,
- check:`فحص`,
- fix:`تطبيق الإصلاح`,
- log:`عرض السجل`,
- notChecked:`لم يتم الفحص بعد.`,
- real:`SPL الحقيقي للـ ROM`,
- system:`SPL النظام الحالي`,
- vendor:`SPL البائع`,
- tricky:`Tricky Store`,
- service:`سكربت service.d`,
- flags:`Safemode / skip`,
- hint:`يجب أن يتطابق SPL النظام مع SPL الحقيقي للـ ROM. قد يكون SPL البائع و Tricky Store أعلى -هما مخصصان لـ Play Integrity فقط.`,
- resultHere:`تظهر النتيجة هنا.`,
- failed:`فشل الفحص`,
- fixOk:`تم تطبيق الإصلاح`,
- fixFail:`فشل الإصلاح`,
- error:`خطأ`,
- shellErr:`واجهة shell الخاصة بـ WebUI غير متاحة`,
- noLog:`(لا يوجد سجل)`,
- empty:`(فارغ)`,
- timeout:`انتهت المهلة`,
- okPrefix:`OK - `,
- blockedPrefix:`OTA محجوب - `,
- warnService:` تحذير: سكربت service.d مفقود!`,
- noResult:`لا توجد نتيجة.`,
- textOk:`SPL النظام يطابق SPL الـ ROM - من المفترض أن يعمل OTA.`,
- textBlocked:`SPL النظام يختلف عن SPL الـ ROM - قد يُرفض OTA كتخفيض إصدار.`,
-},
-pt:{
- sub:`Verifica se um módulo de integridade definiu o SPL do sistema com uma data incorreta.`,
- lang:`Idioma`,
- auto:`Automático (sistema)`,
- check:`Verificar`,
- fix:`Aplicar correção`,
- log:`Mostrar log`,
- notChecked:`Ainda não verificado.`,
- real:`SPL real do ROM`,
- system:`SPL do sistema em execução`,
- vendor:`SPL do vendor`,
- tricky:`Tricky Store`,
- service:`Script service.d`,
- flags:`Safemode / skip`,
- hint:`O SPL do sistema deve corresponder ao SPL real do ROM. O SPL do vendor e o Tricky Store podem ser maiores - servem apenas para o Play Integrity.`,
- resultHere:`O resultado aparece aqui.`,
- failed:`Verificação falhou`,
- fixOk:`Correção aplicada`,
- fixFail:`Falha ao aplicar correção`,
- error:`Erro`,
- shellErr:`API shell da WebUI indisponível`,
- noLog:`(sem log disponível)`,
- empty:`(vazio)`,
- timeout:`Tempo limite`,
- okPrefix:`OK - `,
- blockedPrefix:`OTA bloqueado - `,
- warnService:` Aviso: script service.d ausente!`,
- noResult:`Sem resultado.`,
- textOk:`O SPL do sistema corresponde ao SPL do ROM - o OTA deve funcionar.`,
- textBlocked:`O SPL do sistema difere do SPL do ROM - o OTA pode ser rejeitado como downgrade.`,
-},
-id:{
- sub:`Memeriksa apakah modul integrity mengatur SPL sistem ke tanggal yang salah.`,
- lang:`Bahasa`,
- auto:`Otomatis (sistem)`,
- check:`Periksa`,
- fix:`Terapkan perbaikan`,
- log:`Tampilkan log`,
- notChecked:`Belum diperiksa.`,
- real:`SPL ROM sebenarnya`,
- system:`SPL sistem berjalan`,
- vendor:`SPL vendor`,
- tricky:`Tricky Store`,
- service:`Skrip service.d`,
- flags:`Safemode / skip`,
- hint:`SPL sistem harus cocok dengan SPL ROM sebenarnya. SPL vendor dan Tricky Store boleh lebih tinggi - keduanya hanya untuk Play Integrity.`,
- resultHere:`Hasil muncul di sini.`,
- failed:`Pemeriksaan gagal`,
- fixOk:`Perbaikan diterapkan`,
- fixFail:`Perbaikan gagal`,
- error:`Kesalahan`,
- shellErr:`API shell WebUI tidak tersedia`,
- noLog:`(tidak ada log)`,
- empty:`(kosong)`,
- timeout:`Waktu habis`,
- okPrefix:`OK - `,
- blockedPrefix:`OTA diblokir - `,
- warnService:` Peringatan: skrip service.d tidak ada!`,
- noResult:`Tidak ada hasil.`,
- textOk:`SPL sistem cocok dengan SPL ROM - OTA seharusnya berfungsi.`,
- textBlocked:`SPL sistem berbeda dari SPL ROM - OTA mungkin ditolak sebagai downgrade.`,
-}
+ en:{
+  sub:`Checks whether an integrity module has set the system SPL to an incorrect date.`, lang:`Language`, auto:`Auto (system)`,
+  check:`Check`, fix:`Apply fix`, log:`Show log`, notChecked:`Not checked yet.`,
+  real:`Real ROM SPL`, system:`Running system SPL`, vendor:`Vendor SPL`, tricky:`Tricky Store`, service:`service.d script`, flags:`Safemode / skip`,
+  hint:`The system SPL must match the real ROM SPL. The vendor SPL and Tricky Store may be higher - they are only for Play Integrity.`,
+  resultHere:`Result appears here.`, failed:`Check failed`, fixOk:`Fix applied`, fixFail:`Fix failed`,
+  error:`Error`, shellErr:`WebUI shell API unavailable`, noLog:`(no log available)`, empty:`(empty)`, timeout:`Timeout`,
+  okPrefix:`OK - `, blockedPrefix:`OTA blocked - `, warnService:` Warning: service.d script is missing!`, noResult:`No result.`,
+  textOk:`System SPL matches the ROM SPL - OTA should work.`, textBlocked:`System SPL differs from the ROM SPL - OTA may be rejected as a downgrade.`,
+  theme:`Theme`, themeDark:`Dark`, themeLight:`Light`, themeAmoled:`AMOLED`, accent:`Accent`,
+  accentBlue:`Blue`, accentBrown:`Brown`, accentCrimson:`Crimson`, accentCyan:`Cyan`, accentGreen:`Green`,
+  accentIndigo:`Indigo`, accentLime:`Lime`, accentMagenta:`Magenta`, accentMint:`Mint`, accentOrange:`Orange`,
+  accentPink:`Pink`, accentPurple:`Purple`, accentRed:`Red`, accentSlate:`Slate`, accentTeal:`Teal`, accentYellow:`Yellow`
+ },
+ de:{
+  sub:`Prüft, ob ein Integritätsmodul die System-SPL auf ein falsches Datum gesetzt hat.`, lang:`Sprache`, auto:`Automatisch (System)`,
+  check:`Prüfen`, fix:`Fix anwenden`, log:`Log anzeigen`, notChecked:`Noch nicht geprüft.`,
+  real:`Echte ROM-SPL`, system:`Laufende System-SPL`, vendor:`Vendor-SPL`, tricky:`Tricky Store`, service:`service.d-Skript`, flags:`Safemode / skip`,
+  hint:`Die System-SPL muss der echten ROM-SPL entsprechen. Vendor-SPL und Tricky Store dürfen höher sein - sie dienen nur Play Integrity.`,
+  resultHere:`Ergebnis erscheint hier.`, failed:`Prüfung fehlgeschlagen`, fixOk:`Fix angewendet`, fixFail:`Fix fehlgeschlagen`,
+  error:`Fehler`, shellErr:`WebUI-Shell-API nicht verfügbar`, noLog:`(kein Log verfügbar)`, empty:`(leer)`, timeout:`Zeitüberschreitung`,
+  okPrefix:`OK - `, blockedPrefix:`OTA blockiert - `, warnService:` Warnung: service.d-Skript fehlt!`, noResult:`Kein Ergebnis.`,
+  textOk:`System-SPL entspricht der ROM-SPL - OTA sollte funktionieren.`, textBlocked:`System-SPL weicht von der ROM-SPL ab - OTA könnte als Downgrade abgelehnt werden.`,
+  theme:`Design`, themeDark:`Dunkel`, themeLight:`Hell`, themeAmoled:`AMOLED`, accent:`Akzentfarbe`,
+  accentBlue:`Blau`, accentBrown:`Braun`, accentCrimson:`Purpurrot`, accentCyan:`Cyan`, accentGreen:`Grün`,
+  accentIndigo:`Indigo`, accentLime:`Limette`, accentMagenta:`Magenta`, accentMint:`Minze`, accentOrange:`Orange`,
+  accentPink:`Pink`, accentPurple:`Lila`, accentRed:`Rot`, accentSlate:`Schiefer`, accentTeal:`Petrol`, accentYellow:`Gelb`
+ },
+ fr:{
+  sub:`Vérifie si un module d'intégrité a fixé la SPL système à une date incorrecte.`, lang:`Langue`, auto:`Auto (système)`,
+  check:`Vérifier`, fix:`Appliquer le correctif`, log:`Afficher le journal`, notChecked:`Pas encore vérifié.`,
+  real:`Vraie SPL ROM`, system:`SPL système active`, vendor:`SPL vendor`, tricky:`Tricky Store`, service:`Script service.d`, flags:`Safemode / skip`,
+  hint:`La SPL système doit correspondre à la vraie SPL ROM. La SPL vendor et Tricky Store peuvent être plus élevées - elles servent uniquement à Play Integrity.`,
+  resultHere:`Le résultat apparaît ici.`, failed:`Vérification échouée`, fixOk:`Correctif appliqué`, fixFail:`Échec du correctif`,
+  error:`Erreur`, shellErr:`API shell WebUI indisponible`, noLog:`(aucun journal disponible)`, empty:`(vide)`, timeout:`Délai dépassé`,
+  okPrefix:`OK - `, blockedPrefix:`OTA bloqué - `, warnService:` Attention : script service.d manquant !`, noResult:`Aucun résultat.`,
+  textOk:`La SPL système correspond à la SPL ROM - l'OTA devrait fonctionner.`, textBlocked:`La SPL système diffère de la SPL ROM - l'OTA peut être rejeté comme rétrogradation.`,
+  theme:`Thème`, themeDark:`Sombre`, themeLight:`Clair`, themeAmoled:`AMOLED`, accent:`Accent`,
+  accentBlue:`Bleu`, accentBrown:`Marron`, accentCrimson:`Cramoisi`, accentCyan:`Cyan`, accentGreen:`Vert`,
+  accentIndigo:`Indigo`, accentLime:`Citron vert`, accentMagenta:`Magenta`, accentMint:`Menthe`, accentOrange:`Orange`,
+  accentPink:`Rose`, accentPurple:`Violet`, accentRed:`Rouge`, accentSlate:`Ardoise`, accentTeal:`Sarcelle`, accentYellow:`Jaune`
+ },
+ es:{
+  sub:`Comprueba si un módulo de integridad ha puesto la SPL del sistema en una fecha incorrecta.`, lang:`Idioma`, auto:`Automático (sistema)`,
+  check:`Comprobar`, fix:`Aplicar corrección`, log:`Ver registro`, notChecked:`Aún no comprobado.`,
+  real:`SPL real de la ROM`, system:`SPL del sistema en uso`, vendor:`SPL del vendor`, tricky:`Tricky Store`, service:`Script service.d`, flags:`Safemode / skip`,
+  hint:`La SPL del sistema debe coincidir con la SPL real de la ROM. La SPL del vendor y Tricky Store pueden ser superiores - solo sirven para Play Integrity.`,
+  resultHere:`El resultado aparece aquí.`, failed:`Comprobación fallida`, fixOk:`Corrección aplicada`, fixFail:`Falló la corrección`,
+  error:`Error`, shellErr:`API shell de WebUI no disponible`, noLog:`(no hay registro disponible)`, empty:`(vacío)`, timeout:`Tiempo de espera agotado`,
+  okPrefix:`OK - `, blockedPrefix:`OTA bloqueado - `, warnService:` Aviso: falta el script service.d`, noResult:`Sin resultado.`,
+  textOk:`La SPL del sistema coincide con la SPL de la ROM - la OTA debería funcionar.`, textBlocked:`La SPL del sistema difiere de la SPL de la ROM - la OTA puede rechazarse como downgrade.`,
+  theme:`Tema`, themeDark:`Oscuro`, themeLight:`Claro`, themeAmoled:`AMOLED`, accent:`Acento`,
+  accentBlue:`Azul`, accentBrown:`Marrón`, accentCrimson:`Carmesí`, accentCyan:`Cian`, accentGreen:`Verde`,
+  accentIndigo:`Índigo`, accentLime:`Lima`, accentMagenta:`Magenta`, accentMint:`Menta`, accentOrange:`Naranja`,
+  accentPink:`Rosa`, accentPurple:`Púrpura`, accentRed:`Rojo`, accentSlate:`Pizarra`, accentTeal:`Verde azulado`, accentYellow:`Amarillo`
+ },
+ ru:{
+  sub:`Проверяет, установил ли модуль целостности неверную дату SPL системы.`, lang:`Язык`, auto:`Авто (системный)`,
+  check:`Проверить`, fix:`Применить исправление`, log:`Показать журнал`, notChecked:`Ещё не проверено.`,
+  real:`Реальная SPL ROM`, system:`Текущая SPL системы`, vendor:`SPL вендора`, tricky:`Tricky Store`, service:`Скрипт service.d`, flags:`Safemode / skip`,
+  hint:`SPL системы должна совпадать с реальной SPL ROM. SPL вендора и Tricky Store могут быть выше - они нужны только для Play Integrity.`,
+  resultHere:`Результат появится здесь.`, failed:`Проверка не удалась`, fixOk:`Исправление применено`, fixFail:`Ошибка исправления`,
+  error:`Ошибка`, shellErr:`Shell API WebUI недоступен`, noLog:`(журнал недоступен)`, empty:`(пусто)`, timeout:`Превышено время ожидания`,
+  okPrefix:`OK - `, blockedPrefix:`OTA заблокирован - `, warnService:` Внимание: скрипт service.d отсутствует!`, noResult:`Нет результата.`,
+  textOk:`SPL системы совпадает с SPL ROM - OTA должен работать.`, textBlocked:`SPL системы отличается от SPL ROM - OTA может быть отклонён как понижение версии.`,
+  theme:`Тема`, themeDark:`Тёмная`, themeLight:`Светлая`, themeAmoled:`AMOLED`, accent:`Акцент`,
+  accentBlue:`Синий`, accentBrown:`Коричневый`, accentCrimson:`Малиновый`, accentCyan:`Голубой`, accentGreen:`Зелёный`,
+  accentIndigo:`Индиго`, accentLime:`Лаймовый`, accentMagenta:`Пурпурный`, accentMint:`Мятный`, accentOrange:`Оранжевый`,
+  accentPink:`Розовый`, accentPurple:`Фиолетовый`, accentRed:`Красный`, accentSlate:`Графитовый`, accentTeal:`Бирюзовый`, accentYellow:`Жёлтый`
+ },
+ pl:{
+  sub:`Sprawdza, czy moduł integralności ustawił błędną datę SPL systemu.`, lang:`Język`, auto:`Automatycznie (systemowy)`,
+  check:`Sprawdź`, fix:`Zastosuj poprawkę`, log:`Pokaż log`, notChecked:`Jeszcze nie sprawdzono.`,
+  real:`Prawdziwe SPL ROM`, system:`Aktualne SPL systemu`, vendor:`SPL vendora`, tricky:`Tricky Store`, service:`Skrypt service.d`, flags:`Safemode / skip`,
+  hint:`SPL systemu musi odpowiadać prawdziwemu SPL ROM. SPL vendora i Tricky Store mogą być wyższe - służą tylko do Play Integrity.`,
+  resultHere:`Wynik pojawi się tutaj.`, failed:`Sprawdzanie nie powiodło się`, fixOk:`Poprawka zastosowana`, fixFail:`Poprawka nie powiodła się`,
+  error:`Błąd`, shellErr:`API powłoki WebUI niedostępne`, noLog:`(brak dostępnego logu)`, empty:`(puste)`, timeout:`Przekroczono czas oczekiwania`,
+  okPrefix:`OK - `, blockedPrefix:`OTA zablokowany - `, warnService:` Uwaga: brak skryptu service.d!`, noResult:`Brak wyniku.`,
+  textOk:`SPL systemu odpowiada SPL ROM - OTA powinien działać.`, textBlocked:`SPL systemu różni się od SPL ROM - OTA może zostać odrzucony jako downgrade.`,
+  theme:`Motyw`, themeDark:`Ciemny`, themeLight:`Jasny`, themeAmoled:`AMOLED`, accent:`Akcent`,
+  accentBlue:`Niebieski`, accentBrown:`Brązowy`, accentCrimson:`Karmazynowy`, accentCyan:`Cyjan`, accentGreen:`Zielony`,
+  accentIndigo:`Indygo`, accentLime:`Limonkowy`, accentMagenta:`Magenta`, accentMint:`Miętowy`, accentOrange:`Pomarańczowy`,
+  accentPink:`Różowy`, accentPurple:`Fioletowy`, accentRed:`Czerwony`, accentSlate:`Łupkowy`, accentTeal:`Morski`, accentYellow:`Żółty`
+ },
+ zh:{
+  sub:`检查完整性模块是否把系统 SPL 设成了错误日期。`, lang:`语言`, auto:`自动（系统）`,
+  check:`检查`, fix:`应用修复`, log:`显示日志`, notChecked:`尚未检查。`,
+  real:`真实 ROM SPL`, system:`当前系统 SPL`, vendor:`Vendor SPL`, tricky:`Tricky Store`, service:`service.d 脚本`, flags:`Safemode / skip`,
+  hint:`系统 SPL 必须与真实 ROM SPL 一致。Vendor SPL 和 Tricky Store 可以更高 - 它们只用于 Play Integrity。`,
+  resultHere:`结果显示在这里。`, failed:`检查失败`, fixOk:`修复已应用`, fixFail:`修复失败`,
+  error:`错误`, shellErr:`WebUI Shell API 不可用`, noLog:`(无可用日志)`, empty:`(空)`, timeout:`超时`,
+  okPrefix:`OK - `, blockedPrefix:`OTA 已阻止 - `, warnService:` 警告：缺少 service.d 脚本！`, noResult:`无结果。`,
+  textOk:`系统 SPL 与 ROM SPL 一致 - OTA 应该可用。`, textBlocked:`系统 SPL 与 ROM SPL 不一致 - OTA 可能因降级被拒绝。`,
+  theme:`主题`, themeDark:`深色`, themeLight:`浅色`, themeAmoled:`AMOLED`, accent:`强调色`,
+  accentBlue:`蓝色`, accentBrown:`棕色`, accentCrimson:`绯红`, accentCyan:`青色`, accentGreen:`绿色`,
+  accentIndigo:`靛蓝`, accentLime:`青柠色`, accentMagenta:`品红`, accentMint:`薄荷色`, accentOrange:`橙色`,
+  accentPink:`粉色`, accentPurple:`紫色`, accentRed:`红色`, accentSlate:`石板灰`, accentTeal:`蓝绿色`, accentYellow:`黄色`
+ },
+ da:{
+  sub:`Tjekker, om et integritetsmodul har sat system-SPL til en forkert dato.`, lang:`Sprog`, auto:`Automatisk (system)`,
+  check:`Tjek`, fix:`Anvend rettelse`, log:`Vis log`, notChecked:`Ikke tjekket endnu.`,
+  real:`Rigtig ROM-SPL`, system:`Kørende system-SPL`, vendor:`Vendor-SPL`, tricky:`Tricky Store`, service:`service.d-script`, flags:`Safemode / skip`,
+  hint:`System-SPL skal matche den rigtige ROM-SPL. Vendor-SPL og Tricky Store må gerne være højere - de bruges kun til Play Integrity.`,
+  resultHere:`Resultatet vises her.`, failed:`Tjek mislykkedes`, fixOk:`Rettelse anvendt`, fixFail:`Rettelse mislykkedes`,
+  error:`Fejl`, shellErr:`WebUI-shell-API ikke tilgængelig`, noLog:`(ingen log tilgængelig)`, empty:`(tom)`, timeout:`Tidsudløb`,
+  okPrefix:`OK - `, blockedPrefix:`OTA blokeret - `, warnService:` Advarsel: service.d-script mangler!`, noResult:`Intet resultat.`,
+  textOk:`System-SPL matcher ROM-SPL - OTA burde virke.`, textBlocked:`System-SPL afviger fra ROM-SPL - OTA kan afvises som downgrade.`,
+  theme:`Tema`, themeDark:`Mørk`, themeLight:`Lys`, themeAmoled:`AMOLED`, accent:`Accent`,
+  accentBlue:`Blå`, accentBrown:`Brun`, accentCrimson:`Blodrød`, accentCyan:`Cyan`, accentGreen:`Grøn`,
+  accentIndigo:`Indigo`, accentLime:`Lime`, accentMagenta:`Magenta`, accentMint:`Mynte`, accentOrange:`Orange`,
+  accentPink:`Pink`, accentPurple:`Lilla`, accentRed:`Rød`, accentSlate:`Skifer`, accentTeal:`Turkis`, accentYellow:`Gul`
+ },
+ fi:{
+  sub:`Tarkistaa, onko integriteettimoduuli asettanut järjestelmän SPL:n väärään päivämäärään.`, lang:`Kieli`, auto:`Automaattinen (järjestelmä)`,
+  check:`Tarkista`, fix:`Käytä korjausta`, log:`Näytä loki`, notChecked:`Ei vielä tarkistettu.`,
+  real:`Todellinen ROM-SPL`, system:`Käynnissä oleva järjestelmän SPL`, vendor:`Vendor-SPL`, tricky:`Tricky Store`, service:`service.d-skripti`, flags:`Safemode / skip`,
+  hint:`Järjestelmän SPL:n täytyy vastata todellista ROM-SPL:ää. Vendor-SPL ja Tricky Store voivat olla korkeampia - ne ovat vain Play Integrityä varten.`,
+  resultHere:`Tulos näkyy täällä.`, failed:`Tarkistus epäonnistui`, fixOk:`Korjaus käytetty`, fixFail:`Korjaus epäonnistui`,
+  error:`Virhe`, shellErr:`WebUI-shell-API ei käytettävissä`, noLog:`(ei lokia saatavilla)`, empty:`(tyhjä)`, timeout:`Aikakatkaisu`,
+  okPrefix:`OK - `, blockedPrefix:`OTA estetty - `, warnService:` Varoitus: service.d-skripti puuttuu!`, noResult:`Ei tulosta.`,
+  textOk:`Järjestelmän SPL vastaa ROM-SPL:ää - OTA:n pitäisi toimia.`, textBlocked:`Järjestelmän SPL poikkeaa ROM-SPL:stä - OTA voidaan hylätä alennuksena.`,
+  theme:`Teema`, themeDark:`Tumma`, themeLight:`Vaalea`, themeAmoled:`AMOLED`, accent:`Korostusväri`,
+  accentBlue:`Sininen`, accentBrown:`Ruskea`, accentCrimson:`Karmiininpunainen`, accentCyan:`Syaani`, accentGreen:`Vihreä`,
+  accentIndigo:`Indigo`, accentLime:`Lime`, accentMagenta:`Magenta`, accentMint:`Minttu`, accentOrange:`Oranssi`,
+  accentPink:`Pinkki`, accentPurple:`Purppura`, accentRed:`Punainen`, accentSlate:`Liuske`, accentTeal:`Turkoosi`, accentYellow:`Keltainen`
+ },
+ el:{
+  sub:`Ελέγχει αν μια μονάδα ακεραιότητας έχει ορίσει λάθος ημερομηνία SPL συστήματος.`, lang:`Γλώσσα`, auto:`Αυτόματα (σύστημα)`,
+  check:`Έλεγχος`, fix:`Εφαρμογή διόρθωσης`, log:`Εμφάνιση καταγραφής`, notChecked:`Δεν ελέγχθηκε ακόμη.`,
+  real:`Πραγματικό SPL ROM`, system:`Τρέχον SPL συστήματος`, vendor:`SPL vendor`, tricky:`Tricky Store`, service:`Σενάριο service.d`, flags:`Safemode / skip`,
+  hint:`Το SPL συστήματος πρέπει να ταιριάζει με το πραγματικό SPL ROM. Το SPL vendor και το Tricky Store μπορεί να είναι υψηλότερα - χρησιμεύουν μόνο στο Play Integrity.`,
+  resultHere:`Το αποτέλεσμα εμφανίζεται εδώ.`, failed:`Ο έλεγχος απέτυχε`, fixOk:`Η διόρθωση εφαρμόστηκε`, fixFail:`Η διόρθωση απέτυχε`,
+  error:`Σφάλμα`, shellErr:`Το API shell του WebUI δεν είναι διαθέσιμο`, noLog:`(δεν υπάρχει καταγραφή)`, empty:`(κενό)`, timeout:`Λήξη χρόνου`,
+  okPrefix:`OK - `, blockedPrefix:`OTA μπλοκαρισμένο - `, warnService:` Προειδοποίηση: λείπει το σενάριο service.d!`, noResult:`Κανένα αποτέλεσμα.`,
+  textOk:`Το SPL συστήματος ταιριάζει με το SPL ROM - το OTA θα πρέπει να λειτουργεί.`, textBlocked:`Το SPL συστήματος διαφέρει από το SPL ROM - το OTA μπορεί να απορριφθεί ως υποβάθμιση.`,
+  theme:`Θέμα`, themeDark:`Σκοτεινό`, themeLight:`Φωτεινό`, themeAmoled:`AMOLED`, accent:`Έμφαση`,
+  accentBlue:`Μπλε`, accentBrown:`Καφέ`, accentCrimson:`Βυσσινί`, accentCyan:`Κυανό`, accentGreen:`Πράσινο`,
+  accentIndigo:`Ινδικό`, accentLime:`Λάιμ`, accentMagenta:`Ματζέντα`, accentMint:`Μέντα`, accentOrange:`Πορτοκαλί`,
+  accentPink:`Ροζ`, accentPurple:`Μωβ`, accentRed:`Κόκκινο`, accentSlate:`Σχιστόλιθος`, accentTeal:`Γαλαζίο`, accentYellow:`Κίτρινο`
+ },
+ it:{
+  sub:`Controlla se un modulo di integrità ha impostato una data SPL di sistema errata.`, lang:`Lingua`, auto:`Automatico (sistema)`,
+  check:`Controlla`, fix:`Applica correzione`, log:`Mostra log`, notChecked:`Non ancora controllato.`,
+  real:`Vera SPL ROM`, system:`SPL di sistema attiva`, vendor:`SPL vendor`, tricky:`Tricky Store`, service:`Script service.d`, flags:`Safemode / skip`,
+  hint:`La SPL di sistema deve corrispondere alla vera SPL ROM. La SPL vendor e Tricky Store possono essere più alte - servono solo a Play Integrity.`,
+  resultHere:`Il risultato appare qui.`, failed:`Controllo non riuscito`, fixOk:`Correzione applicata`, fixFail:`Correzione non riuscita`,
+  error:`Errore`, shellErr:`API shell WebUI non disponibile`, noLog:`(nessun log disponibile)`, empty:`(vuoto)`, timeout:`Tempo scaduto`,
+  okPrefix:`OK - `, blockedPrefix:`OTA bloccato - `, warnService:` Attenzione: manca lo script service.d!`, noResult:`Nessun risultato.`,
+  textOk:`La SPL di sistema corrisponde alla SPL ROM - l'OTA dovrebbe funzionare.`, textBlocked:`La SPL di sistema differisce dalla SPL ROM - l'OTA può essere rifiutato come downgrade.`,
+  theme:`Tema`, themeDark:`Scuro`, themeLight:`Chiaro`, themeAmoled:`AMOLED`, accent:`Accento`,
+  accentBlue:`Blu`, accentBrown:`Marrone`, accentCrimson:`Cremisi`, accentCyan:`Ciano`, accentGreen:`Verde`,
+  accentIndigo:`Indaco`, accentLime:`Lime`, accentMagenta:`Magenta`, accentMint:`Menta`, accentOrange:`Arancione`,
+  accentPink:`Rosa`, accentPurple:`Viola`, accentRed:`Rosso`, accentSlate:`Ardesia`, accentTeal:`Verde acqua`, accentYellow:`Giallo`
+ },
+ ja:{
+  sub:`整合性モジュールがシステム SPL を誤った日付に設定していないか確認します。`, lang:`言語`, auto:`自動（システム）`,
+  check:`確認`, fix:`修正を適用`, log:`ログを表示`, notChecked:`まだ確認していません。`,
+  real:`実際の ROM SPL`, system:`実行中のシステム SPL`, vendor:`Vendor SPL`, tricky:`Tricky Store`, service:`service.d スクリプト`, flags:`Safemode / skip`,
+  hint:`システム SPL は実際の ROM SPL と一致する必要があります。Vendor SPL と Tricky Store は上位でも構いません - Play Integrity 専用です。`,
+  resultHere:`結果はここに表示されます。`, failed:`確認に失敗しました`, fixOk:`修正を適用しました`, fixFail:`修正に失敗しました`,
+  error:`エラー`, shellErr:`WebUI シェル API が利用できません`, noLog:`(利用できるログがありません)`, empty:`(空)`, timeout:`タイムアウト`,
+  okPrefix:`OK - `, blockedPrefix:`OTA ブロック - `, warnService:` 警告: service.d スクリプトがありません!`, noResult:`結果がありません。`,
+  textOk:`システム SPL が ROM SPL と一致しています - OTA は動作するはずです。`, textBlocked:`システム SPL が ROM SPL と異なります - OTA がダウングレードとして拒否される可能性があります。`,
+  theme:`テーマ`, themeDark:`ダーク`, themeLight:`ライト`, themeAmoled:`AMOLED`, accent:`アクセント`,
+  accentBlue:`青`, accentBrown:`茶`, accentCrimson:`深紅`, accentCyan:`シアン`, accentGreen:`緑`,
+  accentIndigo:`藍色`, accentLime:`ライム`, accentMagenta:`マゼンタ`, accentMint:`ミント`, accentOrange:`オレンジ`,
+  accentPink:`ピンク`, accentPurple:`紫`, accentRed:`赤`, accentSlate:`スレート`, accentTeal:`ティール`, accentYellow:`黄`
+ },
+ nl:{
+  sub:`Controleert of een integriteitsmodule de systeem-SPL op een verkeerde datum heeft gezet.`, lang:`Taal`, auto:`Automatisch (systeem)`,
+  check:`Controleren`, fix:`Correctie toepassen`, log:`Logboek tonen`, notChecked:`Nog niet gecontroleerd.`,
+  real:`Echte ROM-SPL`, system:`Actuele systeem-SPL`, vendor:`Vendor-SPL`, tricky:`Tricky Store`, service:`service.d-script`, flags:`Safemode / skip`,
+  hint:`De systeem-SPL moet overeenkomen met de echte ROM-SPL. De vendor-SPL en Tricky Store mogen hoger zijn - ze zijn alleen voor Play Integrity.`,
+  resultHere:`Het resultaat verschijnt hier.`, failed:`Controle mislukt`, fixOk:`Correctie toegepast`, fixFail:`Correctie mislukt`,
+  error:`Fout`, shellErr:`WebUI-shell-API niet beschikbaar`, noLog:`(geen logboek beschikbaar)`, empty:`(leeg)`, timeout:`Time-out`,
+  okPrefix:`OK - `, blockedPrefix:`OTA geblokkeerd - `, warnService:` Waarschuwing: service.d-script ontbreekt!`, noResult:`Geen resultaat.`,
+  textOk:`De systeem-SPL komt overeen met de ROM-SPL - OTA zou moeten werken.`, textBlocked:`De systeem-SPL wijkt af van de ROM-SPL - OTA kan als downgrade worden geweigerd.`,
+  theme:`Thema`, themeDark:`Donker`, themeLight:`Licht`, themeAmoled:`AMOLED`, accent:`Accent`,
+  accentBlue:`Blauw`, accentBrown:`Bruin`, accentCrimson:`Karmozijn`, accentCyan:`Cyaan`, accentGreen:`Groen`,
+  accentIndigo:`Indigo`, accentLime:`Limoen`, accentMagenta:`Magenta`, accentMint:`Munt`, accentOrange:`Oranje`,
+  accentPink:`Roze`, accentPurple:`Paars`, accentRed:`Rood`, accentSlate:`Leisteen`, accentTeal:`Groenblauw`, accentYellow:`Geel`
+ },
+ cs:{
+  sub:`Kontroluje, zda modul integrity nenastavil systémové SPL na nesprávné datum.`, lang:`Jazyk`, auto:`Automaticky (systém)`,
+  check:`Kontrolovat`, fix:`Použít opravu`, log:`Zobrazit protokol`, notChecked:`Zatím nekontrolováno.`,
+  real:`Skutečné SPL ROM`, system:`Aktuální SPL systému`, vendor:`SPL vendora`, tricky:`Tricky Store`, service:`Skript service.d`, flags:`Safemode / skip`,
+  hint:`SPL systému musí odpovídat skutečnému SPL ROM. SPL vendora a Tricky Store mohou být vyšší - slouží jen pro Play Integrity.`,
+  resultHere:`Výsledek se zobrazí zde.`, failed:`Kontrola selhala`, fixOk:`Oprava použita`, fixFail:`Oprava selhala`,
+  error:`Chyba`, shellErr:`Shell API WebUI není dostupné`, noLog:`(není dostupný protokol)`, empty:`(prázdné)`, timeout:`Časový limit`,
+  okPrefix:`OK - `, blockedPrefix:`OTA zablokován - `, warnService:` Upozornění: chybí skript service.d!`, noResult:`Žádný výsledek.`,
+  textOk:`SPL systému odpovídá SPL ROM - OTA by měl fungovat.`, textBlocked:`SPL systému se liší od SPL ROM - OTA může být odmítnut jako downgrade.`,
+  theme:`Motiv`, themeDark:`Tmavý`, themeLight:`Světlý`, themeAmoled:`AMOLED`, accent:`Akcent`,
+  accentBlue:`Modrá`, accentBrown:`Hnědá`, accentCrimson:`Karmínová`, accentCyan:`Azurová`, accentGreen:`Zelená`,
+  accentIndigo:`Indigo`, accentLime:`Limetková`, accentMagenta:`Magenta`, accentMint:`Mátová`, accentOrange:`Oranžová`,
+  accentPink:`Růžová`, accentPurple:`Fialová`, accentRed:`Červená`, accentSlate:`Břidlicová`, accentTeal:`Tyrkysová`, accentYellow:`Žlutá`
+ },
+ hi:{
+  sub:`जाँचता है कि किसी integrity मॉड्यूल ने सिस्टम SPL को गलत तारीख पर सेट तो नहीं किया।`,
+  lang:`भाषा`,
+  auto:`स्वतः (सिस्टम)`,
+  check:`जाँचें`,
+  fix:`फ़िक्स लागू करें`,
+  log:`लॉग दिखाएँ`,
+  notChecked:`अभी तक जाँच नहीं हुई।`,
+  real:`वास्तविक ROM SPL`,
+  system:`चल रहा सिस्टम SPL`,
+  vendor:`वेंडर SPL`,
+  tricky:`Tricky Store`,
+  service:`service.d स्क्रिप्ट`,
+  flags:`Safemode / skip`,
+  hint:`सिस्टम SPL वास्तविक ROM SPL से मेल खाना चाहिए। वेंडर SPL और Tricky Store अधिक हो सकते हैं - वे सिर्फ़ Play Integrity के लिए हैं।`,
+  resultHere:`परिणाम यहाँ दिखेगा।`,
+  failed:`जाँच विफल`,
+  fixOk:`फ़िक्स लागू हुआ`,
+  fixFail:`फ़िक्स विफल`,
+  error:`त्रुटि`,
+  shellErr:`WebUI shell API उपलब्ध नहीं`,
+  noLog:`(कोई लॉग नहीं)`,
+  empty:`(ख़ाली)`,
+  timeout:`टाइमआउट`,
+  okPrefix:`OK - `,
+  blockedPrefix:`OTA ब्लॉक - `,
+  warnService:` चेतावनी: service.d स्क्रिप्ट गायब है!`,
+  noResult:`कोई परिणाम नहीं।`,
+  textOk:`सिस्टम SPL, ROM SPL से मेल खाता है - OTA काम करना चाहिए।`,
+  textBlocked:`सिस्टम SPL, ROM SPL से अलग है - OTA को डाउनग्रेड के रूप में अस्वीकार किया जा सकता है।`,
+  theme:`थीम`,
+  themeDark:`डार्क`,
+  themeLight:`लाइट`,
+  themeAmoled:`AMOLED`,
+  accent:`एक्सेंट`,
+  accentBlue:`नीला`, accentBrown:`भूरा`, accentCrimson:`क्रिमसन`, accentCyan:`सियान`, accentGreen:`हरा`,
+  accentIndigo:`इंडिगो`, accentLime:`लाइम`, accentMagenta:`मैजेंटा`, accentMint:`मिंट`, accentOrange:`नारंगी`,
+  accentPink:`गुलाबी`, accentPurple:`बैंगनी`, accentRed:`लाल`, accentSlate:`स्लेट`, accentTeal:`टील`, accentYellow:`पीला`
+ },
+ ar:{
+  sub:`يتحقق مما إذا كان أحد وحدات integrity قد ضبط SPL الخاص بالنظام على تاريخ غير صحيح.`,
+  lang:`اللغة`,
+  auto:`تلقائي (النظام)`,
+  check:`فحص`,
+  fix:`تطبيق الإصلاح`,
+  log:`عرض السجل`,
+  notChecked:`لم يتم الفحص بعد.`,
+  real:`SPL الحقيقي للـ ROM`,
+  system:`SPL النظام الحالي`,
+  vendor:`SPL البائع`,
+  tricky:`Tricky Store`,
+  service:`سكربت service.d`,
+  flags:`Safemode / skip`,
+  hint:`يجب أن يتطابق SPL النظام مع SPL الحقيقي للـ ROM. قد يكون SPL البائع و Tricky Store أعلى -هما مخصصان لـ Play Integrity فقط.`,
+  resultHere:`تظهر النتيجة هنا.`,
+  failed:`فشل الفحص`,
+  fixOk:`تم تطبيق الإصلاح`,
+  fixFail:`فشل الإصلاح`,
+  error:`خطأ`,
+  shellErr:`واجهة shell الخاصة بـ WebUI غير متاحة`,
+  noLog:`(لا يوجد سجل)`,
+  empty:`(فارغ)`,
+  timeout:`انتهت المهلة`,
+  okPrefix:`OK - `,
+  blockedPrefix:`OTA محجوب - `,
+  warnService:` تحذير: سكربت service.d مفقود!`,
+  noResult:`لا توجد نتيجة.`,
+  textOk:`SPL النظام يطابق SPL الـ ROM - من المفترض أن يعمل OTA.`,
+  textBlocked:`SPL النظام يختلف عن SPL الـ ROM - قد يُرفض OTA كتخفيض إصدار.`,
+  theme:`المظهر`,
+  themeDark:`داكن`,
+  themeLight:`فاتح`,
+  themeAmoled:`AMOLED`,
+  accent:`لون مميز`,
+  accentBlue:`أزرق`, accentBrown:`بني`, accentCrimson:`قرمزي`, accentCyan:`سماوي`, accentGreen:`أخضر`,
+  accentIndigo:`نيلي`, accentLime:`ليموني`, accentMagenta:`أرجواني`, accentMint:`نعناعي`, accentOrange:`برتقالي`,
+  accentPink:`وردي`, accentPurple:`بنفسجي`, accentRed:`أحمر`, accentSlate:`رمادي أردوازي`, accentTeal:`تركوازي`, accentYellow:`أصفر`
+ },
+ pt:{
+  sub:`Verifica se um módulo de integridade definiu o SPL do sistema com uma data incorreta.`,
+  lang:`Idioma`,
+  auto:`Automático (sistema)`,
+  check:`Verificar`,
+  fix:`Aplicar correção`,
+  log:`Mostrar log`,
+  notChecked:`Ainda não verificado.`,
+  real:`SPL real do ROM`,
+  system:`SPL do sistema em execução`,
+  vendor:`SPL do vendor`,
+  tricky:`Tricky Store`,
+  service:`Script service.d`,
+  flags:`Safemode / skip`,
+  hint:`O SPL do sistema deve corresponder ao SPL real do ROM. O SPL do vendor e o Tricky Store podem ser maiores - servem apenas para o Play Integrity.`,
+  resultHere:`O resultado aparece aqui.`,
+  failed:`Verificação falhou`,
+  fixOk:`Correção aplicada`,
+  fixFail:`Falha ao aplicar correção`,
+  error:`Erro`,
+  shellErr:`API shell da WebUI indisponível`,
+  noLog:`(sem log disponível)`,
+  empty:`(vazio)`,
+  timeout:`Tempo limite`,
+  okPrefix:`OK - `,
+  blockedPrefix:`OTA bloqueado - `,
+  warnService:` Aviso: script service.d ausente!`,
+  noResult:`Sem resultado.`,
+  textOk:`O SPL do sistema corresponde ao SPL do ROM - o OTA deve funcionar.`,
+  textBlocked:`O SPL do sistema difere do SPL do ROM - o OTA pode ser rejeitado como downgrade.`,
+  theme:`Tema`,
+  themeDark:`Escuro`,
+  themeLight:`Claro`,
+  themeAmoled:`AMOLED`,
+  accent:`Acento`,
+  accentBlue:`Azul`, accentBrown:`Marrom`, accentCrimson:`Carmesim`, accentCyan:`Ciano`, accentGreen:`Verde`,
+  accentIndigo:`Índigo`, accentLime:`Lima`, accentMagenta:`Magenta`, accentMint:`Menta`, accentOrange:`Laranja`,
+  accentPink:`Rosa`, accentPurple:`Roxo`, accentRed:`Vermelho`, accentSlate:`Ardósia`, accentTeal:`Verde-azulado`, accentYellow:`Amarelo`
+ },
+ id:{
+  sub:`Memeriksa apakah modul integrity mengatur SPL sistem ke tanggal yang salah.`,
+  lang:`Bahasa`,
+  auto:`Otomatis (sistem)`,
+  check:`Periksa`,
+  fix:`Terapkan perbaikan`,
+  log:`Tampilkan log`,
+  notChecked:`Belum diperiksa.`,
+  real:`SPL ROM sebenarnya`,
+  system:`SPL sistem berjalan`,
+  vendor:`SPL vendor`,
+  tricky:`Tricky Store`,
+  service:`Skrip service.d`,
+  flags:`Safemode / skip`,
+  hint:`SPL sistem harus cocok dengan SPL ROM sebenarnya. SPL vendor dan Tricky Store boleh lebih tinggi - keduanya hanya untuk Play Integrity.`,
+  resultHere:`Hasil muncul di sini.`,
+  failed:`Pemeriksaan gagal`,
+  fixOk:`Perbaikan diterapkan`,
+  fixFail:`Perbaikan gagal`,
+  error:`Kesalahan`,
+  shellErr:`API shell WebUI tidak tersedia`,
+  noLog:`(tidak ada log)`,
+  empty:`(kosong)`,
+  timeout:`Waktu habis`,
+  okPrefix:`OK - `,
+  blockedPrefix:`OTA diblokir - `,
+  warnService:` Peringatan: skrip service.d tidak ada!`,
+  noResult:`Tidak ada hasil.`,
+  textOk:`SPL sistem cocok dengan SPL ROM - OTA seharusnya berfungsi.`,
+  textBlocked:`SPL sistem berbeda dari SPL ROM - OTA mungkin ditolak sebagai downgrade.`,
+  theme:`Tema`,
+  themeDark:`Gelap`,
+  themeLight:`Terang`,
+  themeAmoled:`AMOLED`,
+  accent:`Aksen`,
+  accentBlue:`Biru`, accentBrown:`Cokelat`, accentCrimson:`Merah tua`, accentCyan:`Cyan`, accentGreen:`Hijau`,
+  accentIndigo:`Indigo`, accentLime:`Jeruk nipis`, accentMagenta:`Magenta`, accentMint:`Mint`, accentOrange:`Oranye`,
+  accentPink:`Merah muda`, accentPurple:`Ungu`, accentRed:`Merah`, accentSlate:`Batu tulis`, accentTeal:`Teal`, accentYellow:`Kuning`
+ },
+ ko:{
+  sub:`무결성 모듈이 시스템 SPL을 잘못된 날짜로 설정했는지 확인합니다.`,
+  lang:`언어`,
+  auto:`자동 (시스템)`,
+  check:`확인`,
+  fix:`수정 적용`,
+  log:`로그 표시`,
+  notChecked:`아직 확인하지 않았습니다.`,
+  real:`실제 ROM SPL`,
+  system:`현재 시스템 SPL`,
+  vendor:`Vendor SPL`,
+  tricky:`Tricky Store`,
+  service:`service.d 스크립트`,
+  flags:`Safemode / skip`,
+  hint:`시스템 SPL은 실제 ROM SPL과 일치해야 합니다. Vendor SPL과 Tricky Store는 더 높아도 됩니다 - Play Integrity용입니다.`,
+  resultHere:`결과가 여기에 표시됩니다.`,
+  failed:`확인 실패`,
+  fixOk:`수정 적용됨`,
+  fixFail:`수정 실패`,
+  error:`오류`,
+  shellErr:`WebUI 셸 API 사용 불가`,
+  noLog:`(로그 없음)`,
+  empty:`(비어 있음)`,
+  timeout:`시간 초과`,
+  okPrefix:`OK - `,
+  blockedPrefix:`OTA 차단됨 - `,
+  warnService:` 경고: service.d 스크립트가 없습니다!`,
+  noResult:`결과 없음.`,
+  textOk:`시스템 SPL이 ROM SPL과 일치합니다 - OTA가 작동해야 합니다.`,
+  textBlocked:`시스템 SPL이 ROM SPL과 다릅니다 - OTA가 다운그레이드로 거부될 수 있습니다.`,
+  theme:`테마`,
+  themeDark:`다크`,
+  themeLight:`라이트`,
+  themeAmoled:`AMOLED`,
+  accent:`강조 색상`,
+  accentBlue:`파란색`, accentBrown:`갈색`, accentCrimson:`진홍색`, accentCyan:`청록색`, accentGreen:`초록색`,
+  accentIndigo:`남색`, accentLime:`라임색`, accentMagenta:`자홍색`, accentMint:`민트색`, accentOrange:`주황색`,
+  accentPink:`분홍색`, accentPurple:`보라색`, accentRed:`빨간색`, accentSlate:`슬레이트`, accentTeal:`틸`, accentYellow:`노란색`
+ },
+ tr:{
+  sub:`Bir bütünlük modülünün sistem SPL'sini yanlış bir tarihe ayarlayıp ayarlamadığını kontrol eder.`,
+  lang:`Dil`,
+  auto:`Otomatik (sistem)`,
+  check:`Kontrol et`,
+  fix:`Düzeltmeyi uygula`,
+  log:`Günlüğü göster`,
+  notChecked:`Henüz kontrol edilmedi.`,
+  real:`Gerçek ROM SPL`,
+  system:`Çalışan sistem SPL`,
+  vendor:`Vendor SPL`,
+  tricky:`Tricky Store`,
+  service:`service.d betiği`,
+  flags:`Safemode / skip`,
+  hint:`Sistem SPL, gerçek ROM SPL ile eşleşmelidir. Vendor SPL ve Tricky Store daha yüksek olabilir - yalnızca Play Integrity içindir.`,
+  resultHere:`Sonuç burada görünür.`,
+  failed:`Kontrol başarısız`,
+  fixOk:`Düzeltme uygulandı`,
+  fixFail:`Düzeltme başarısız`,
+  error:`Hata`,
+  shellErr:`WebUI kabuk API'si kullanılamıyor`,
+  noLog:`(günlük yok)`,
+  empty:`(boş)`,
+  timeout:`Zaman aşımı`,
+  okPrefix:`OK - `,
+  blockedPrefix:`OTA engellendi - `,
+  warnService:` Uyarı: service.d betiği eksik!`,
+  noResult:`Sonuç yok.`,
+  textOk:`Sistem SPL, ROM SPL ile eşleşiyor - OTA çalışmalı.`,
+  textBlocked:`Sistem SPL, ROM SPL'den farklı - OTA sürüm düşürme olarak reddedilebilir.`,
+  theme:`Tema`,
+  themeDark:`Koyu`,
+  themeLight:`Açık`,
+  themeAmoled:`AMOLED`,
+  accent:`Vurgu`,
+  accentBlue:`Mavi`, accentBrown:`Kahverengi`, accentCrimson:`Koyu kırmızı`, accentCyan:`Camgöbeği`, accentGreen:`Yeşil`,
+  accentIndigo:`Çivit`, accentLime:`Limon yeşili`, accentMagenta:`Eflatun`, accentMint:`Nane`, accentOrange:`Turuncu`,
+  accentPink:`Pembe`, accentPurple:`Mor`, accentRed:`Kırmızı`, accentSlate:`Kayrak`, accentTeal:`Teal`, accentYellow:`Sarı`
+ },
+ sv:{
+  sub:`Kontrollerar om en integritetsmodul har ställt in systemets SPL till ett felaktigt datum.`,
+  lang:`Språk`,
+  auto:`Automatiskt (system)`,
+  check:`Kontrollera`,
+  fix:`Tillämpa korrigering`,
+  log:`Visa logg`,
+  notChecked:`Ännu inte kontrollerat.`,
+  real:`Riktig ROM-SPL`,
+  system:`Körande system-SPL`,
+  vendor:`Vendor-SPL`,
+  tricky:`Tricky Store`,
+  service:`service.d-skript`,
+  flags:`Safemode / skip`,
+  hint:`System-SPL måste matcha den riktiga ROM-SPL. Vendor-SPL och Tricky Store får vara högre - de är bara för Play Integrity.`,
+  resultHere:`Resultatet visas här.`,
+  failed:`Kontrollen misslyckades`,
+  fixOk:`Korrigering tillämpad`,
+  fixFail:`Korrigeringen misslyckades`,
+  error:`Fel`,
+  shellErr:`WebUI-shell-API inte tillgängligt`,
+  noLog:`(ingen logg tillgänglig)`,
+  empty:`(tom)`,
+  timeout:`Timeout`,
+  okPrefix:`OK - `,
+  blockedPrefix:`OTA blockerad - `,
+  warnService:` Varning: service.d-skript saknas!`,
+  noResult:`Inget resultat.`,
+  textOk:`System-SPL matchar ROM-SPL - OTA bör fungera.`,
+  textBlocked:`System-SPL avviker från ROM-SPL - OTA kan avvisas som nedgradering.`,
+  theme:`Tema`,
+  themeDark:`Mörkt`,
+  themeLight:`Ljust`,
+  themeAmoled:`AMOLED`,
+  accent:`Accentfärg`,
+  accentBlue:`Blå`, accentBrown:`Brun`, accentCrimson:`Karmosin`, accentCyan:`Cyan`, accentGreen:`Grön`,
+  accentIndigo:`Indigo`, accentLime:`Lime`, accentMagenta:`Magenta`, accentMint:`Mynta`, accentOrange:`Orange`,
+  accentPink:`Rosa`, accentPurple:`Lila`, accentRed:`Röd`, accentSlate:`Skiffer`, accentTeal:`Teal`, accentYellow:`Gul`
+ },
+ no:{
+  sub:`Sjekker om en integritetsmodul har satt systemets SPL til en feil dato.`,
+  lang:`Språk`,
+  auto:`Automatisk (system)`,
+  check:`Sjekk`,
+  fix:`Bruk rettelse`,
+  log:`Vis logg`,
+  notChecked:`Ikke sjekket ennå.`,
+  real:`Ekte ROM-SPL`,
+  system:`Kjørende system-SPL`,
+  vendor:`Vendor-SPL`,
+  tricky:`Tricky Store`,
+  service:`service.d-skript`,
+  flags:`Safemode / skip`,
+  hint:`System-SPL må matche den ekte ROM-SPL. Vendor-SPL og Tricky Store kan være høyere - de er bare for Play Integrity.`,
+  resultHere:`Resultatet vises her.`,
+  failed:`Sjekk mislyktes`,
+  fixOk:`Rettelse brukt`,
+  fixFail:`Rettelse mislyktes`,
+  error:`Feil`,
+  shellErr:`WebUI-skall-API utilgjengelig`,
+  noLog:`(ingen logg tilgjengelig)`,
+  empty:`(tom)`,
+  timeout:`Tidsavbrudd`,
+  okPrefix:`OK - `,
+  blockedPrefix:`OTA blokkert - `,
+  warnService:` Advarsel: service.d-skript mangler!`,
+  noResult:`Ingen resultat.`,
+  textOk:`System-SPL matcher ROM-SPL - OTA burde fungere.`,
+  textBlocked:`System-SPL avviker fra ROM-SPL - OTA kan avvises som nedgradering.`,
+  theme:`Tema`,
+  themeDark:`Mørk`,
+  themeLight:`Lys`,
+  themeAmoled:`AMOLED`,
+  accent:`Aksent`,
+  accentBlue:`Blå`, accentBrown:`Brun`, accentCrimson:`Karmosin`, accentCyan:`Cyan`, accentGreen:`Grønn`,
+  accentIndigo:`Indigo`, accentLime:`Lime`, accentMagenta:`Magenta`, accentMint:`Mynte`, accentOrange:`Oransje`,
+  accentPink:`Rosa`, accentPurple:`Lilla`, accentRed:`Rød`, accentSlate:`Skifer`, accentTeal:`Teal`, accentYellow:`Gul`
+ },
+ uk:{
+  sub:`Перевіряє, чи встановив модуль цілісності системну SPL на неправильну дату.`,
+  lang:`Мова`,
+  auto:`Авто (система)`,
+  check:`Перевірити`,
+  fix:`Застосувати виправлення`,
+  log:`Показати журнал`,
+  notChecked:`Ще не перевірено.`,
+  real:`Реальна SPL ROM`,
+  system:`Поточна SPL системи`,
+  vendor:`SPL вендора`,
+  tricky:`Tricky Store`,
+  service:`Скрипт service.d`,
+  flags:`Safemode / skip`,
+  hint:`SPL системи має збігатися з реальною SPL ROM. SPL вендора та Tricky Store можуть бути вищими - вони потрібні лише для Play Integrity.`,
+  resultHere:`Результат з'явиться тут.`,
+  failed:`Перевірку не вдалося`,
+  fixOk:`Виправлення застосовано`,
+  fixFail:`Помилка виправлення`,
+  error:`Помилка`,
+  shellErr:`Shell API WebUI недоступний`,
+  noLog:`(журнал недоступний)`,
+  empty:`(порожньо)`,
+  timeout:`Час очікування вичерпано`,
+  okPrefix:`OK - `,
+  blockedPrefix:`OTA заблоковано - `,
+  warnService:` Увага: скрипт service.d відсутній!`,
+  noResult:`Немає результату.`,
+  textOk:`SPL системи збігається з SPL ROM - OTA має працювати.`,
+  textBlocked:`SPL системи відрізняється від SPL ROM - OTA може бути відхилено як зниження версії.`,
+  theme:`Тема`,
+  themeDark:`Темна`,
+  themeLight:`Світла`,
+  themeAmoled:`AMOLED`,
+  accent:`Акцент`,
+  accentBlue:`Синій`, accentBrown:`Коричневий`, accentCrimson:`Малиновий`, accentCyan:`Блакитний`, accentGreen:`Зелений`,
+  accentIndigo:`Індиго`, accentLime:`Лаймовий`, accentMagenta:`Пурпурний`, accentMint:`М'ятний`, accentOrange:`Помаранчевий`,
+  accentPink:`Рожевий`, accentPurple:`Фіолетовий`, accentRed:`Червоний`, accentSlate:`Графітовий`, accentTeal:`Бірюзовий`, accentYellow:`Жовтий`
+ }
 };
 
 const MOD = "/data/adb/modules/ospl-fix";
 const $ = id => document.getElementById(id);
 const btnLang = $("btnLang");
 const langMenu = $("langMenu");
+const btnTheme = $("btnTheme");
+const themeMenu = $("themeMenu");
+const btnAccent = $("btnAccent");
+const accentMenu = $("accentMenu");
 const i18n = makeI18n(I18N, 'ospl-lang');
 let lastData = null;
 
 function t(key, ...args) { return i18n.t(key, ...args); }
 function applyLang() {
   i18n.apply(btnLang, langMenu);
+  applyTheme();
   if (lastData) show(lastData);
   else $("out").textContent = t('resultHere');
 }
 function setLang(code) { i18n.setLang(code, btnLang, langMenu); }
 i18n.bind(btnLang, langMenu);
+
+const MODES = [
+  ['dark', 'themeDark'],
+  ['light', 'themeLight'],
+  ['amoled', 'themeAmoled']
+];
+const ACCENTS = [
+  ['blue', 'accentBlue'],
+  ['green', 'accentGreen'],
+  ['red', 'accentRed'],
+  ['purple', 'accentPurple'],
+  ['orange', 'accentOrange'],
+  ['cyan', 'accentCyan'],
+  ['pink', 'accentPink'],
+  ['yellow', 'accentYellow'],
+  ['teal', 'accentTeal'],
+  ['indigo', 'accentIndigo'],
+  ['slate', 'accentSlate'],
+  ['lime', 'accentLime'],
+  ['brown', 'accentBrown'],
+  ['magenta', 'accentMagenta'],
+  ['mint', 'accentMint'],
+  ['crimson', 'accentCrimson']
+];
+let currentTheme = 'dark';
+let currentAccent = 'blue';
+try {
+  const savedTheme = localStorage.getItem('ospl-theme');
+  if (MODES.some(x => x[0] === savedTheme)) currentTheme = savedTheme;
+  const savedAccent = localStorage.getItem('ospl-accent');
+  if (ACCENTS.some(x => x[0] === savedAccent)) currentAccent = savedAccent;
+} catch (e) {}
+function menuLabel(list, code) {
+  const entry = list.find(x => x[0] === code);
+  return entry ? t(entry[1]) : code;
+}
+function smallButton(btn, icon, label, titleKey) {
+  btn.textContent = '';
+  const i = document.createElement('span');
+  i.className = 'mini-icon';
+  i.setAttribute('aria-hidden', 'true');
+  i.textContent = icon;
+  const x = document.createElement('span');
+  x.textContent = label;
+  btn.appendChild(i);
+  btn.appendChild(x);
+  btn.title = t(titleKey);
+  btn.setAttribute('aria-label', t(titleKey));
+}
+function fillMenu(menu, list, current, choose, dots) {
+  menu.innerHTML = '';
+  for (const [code] of list) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.value = code;
+    b.classList.toggle('active', code === current);
+    if (dots) {
+      const dot = document.createElement('span');
+      dot.className = 'menu-dot';
+      dot.dataset.accent = code;
+      dot.setAttribute('aria-hidden', 'true');
+      const label = document.createElement('span');
+      label.textContent = menuLabel(list, code);
+      const check = document.createElement('span');
+      check.className = 'menu-check';
+      check.setAttribute('aria-hidden', 'true');
+      check.textContent = '\u2713';
+      b.appendChild(dot);
+      b.appendChild(label);
+      b.appendChild(check);
+    } else {
+      b.textContent = menuLabel(list, code);
+    }
+    b.onclick = () => choose(code);
+    menu.appendChild(b);
+  }
+}
+function closeMenus(except) {
+  if (except !== 'lang') {
+    langMenu.hidden = true;
+    btnLang.setAttribute('aria-expanded', 'false');
+  }
+  if (except !== 'theme') {
+    themeMenu.hidden = true;
+    btnTheme.setAttribute('aria-expanded', 'false');
+  }
+  if (except !== 'accent') {
+    accentMenu.hidden = true;
+    btnAccent.setAttribute('aria-expanded', 'false');
+  }
+}
+function applyTheme() {
+  document.body.dataset.theme = currentTheme;
+  document.body.dataset.accent = currentAccent;
+  smallButton(btnTheme, '🌙', menuLabel(MODES, currentTheme), 'theme');
+  smallButton(btnAccent, '🎨', menuLabel(ACCENTS, currentAccent), 'accent');
+  fillMenu(themeMenu, MODES, currentTheme, setTheme);
+  fillMenu(accentMenu, ACCENTS, currentAccent, setAccent, true);
+}
+function setTheme(code) {
+  currentTheme = code;
+  try { localStorage.setItem('ospl-theme', code); } catch (e) {}
+  applyTheme();
+  closeMenus();
+}
+function setAccent(code) {
+  currentAccent = code;
+  try { localStorage.setItem('ospl-accent', code); } catch (e) {}
+  applyTheme();
+  closeMenus();
+}
+btnLang.onclick = () => {
+  const show = langMenu.hidden;
+  closeMenus('lang');
+  langMenu.hidden = !show;
+  btnLang.setAttribute('aria-expanded', String(show));
+};
+btnTheme.onclick = () => {
+  const show = themeMenu.hidden;
+  closeMenus('theme');
+  themeMenu.hidden = !show;
+  btnTheme.setAttribute('aria-expanded', String(show));
+};
+btnAccent.onclick = () => {
+  const show = accentMenu.hidden;
+  closeMenus('accent');
+  accentMenu.hidden = !show;
+  btnAccent.setAttribute('aria-expanded', String(show));
+};
+document.addEventListener('click', e => {
+  if (!langMenu.hidden && !e.target.closest('.langwrap')) closeMenus();
+  if (!themeMenu.hidden && !e.target.closest('.themewrap')) closeMenus();
+  if (!accentMenu.hidden && !e.target.closest('.accentwrap')) closeMenus();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeMenus();
+});
 
 function toast(msg) {
   const t = $("toast");
