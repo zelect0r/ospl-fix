@@ -1,6 +1,6 @@
 # OTA Security Patch Level Fix
 
-![](./assets/banner.webp)
+![](https://raw.githubusercontent.com/zelect0r/zamr-app/main/assets/zelect0r-banner.png)
 
 A small root module for **Magisk / KernelSU / APatch** that makes the built-in OTA updater work again when an integrity module has spoofed the security patch level to an incorrect date.
 
