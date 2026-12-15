@@ -75,7 +75,7 @@ SPL without overwriting Integrity Box's `prop.sh`.
 
 ## Installation
 
-1. Download the module ZIP from the latest release (for example `ospl-fix-v2.0.zip`) and install it with your root module manager.
+1. Download the module ZIP from the latest release (for example `ospl-fix-v2.1.zip`) and install it with your root module manager.
 2. Reboot (the script is also applied once during installation).
 3. Open the module in your root app → **WebUI** → **Check**.
 
@@ -108,12 +108,12 @@ An **Action button** in the root app also runs the fix and the check directly.
 - Safemode (`/data/adb/Box-Brain/safemode`) and the `skip` flag are respected.
 - With `skip`, the vendor SPL is left untouched, the system SPL is still corrected.
 - If the system clock is badly wrong, the ROM SPL is used as the target automatically.
-- If another module runs after `ospl-fix.sh` and spoofs again, the execution order needs to be checked.
+- If another module runs after the ospl-fix boot hook (`service.sh` / `service.d`) and spoofs again, the execution order needs to be checked.
 - This module does **not** replace Integrity Box / Tricky Store - it only adds the correct system SPL.
 
 ## Uninstallation
 
-Disable or remove the module in your root manager. The `ospl-fix.sh` file in `service.d` is removed automatically.
+Disable or remove the module in your root manager. The `ospl-fix.sh` file in `service.d` is removed automatically, and the module's `service.sh` is removed together with the module.
 
 ## Build from source
 
@@ -121,7 +121,7 @@ Disable or remove the module in your root manager. The `ospl-fix.sh` file in `se
 ./build.sh
 ```
 
-This creates `ospl-fix.zip` containing `module.prop`, `customize.sh`, `uninstall.sh`, `action.sh`, `scripts/` and `webroot/`. Releases are published as versioned copies, e.g. `ospl-fix-v2.0.zip`.
+This creates `ospl-fix.zip` containing `module.prop`, `customize.sh`, `uninstall.sh`, `action.sh`, `service.sh`, `scripts/` and `webroot/`. Releases are published as versioned copies, e.g. `ospl-fix-v2.1.zip`.
 
 ## Support
 
