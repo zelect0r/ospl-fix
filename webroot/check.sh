@@ -15,7 +15,7 @@ VENDOR="$(getprop ro.vendor.build.security_patch 2>/dev/null)"
 TRICKY="$(cat /data/adb/tricky_store/security_patch.txt 2>/dev/null | head -n 1)"
 [ -n "$TRICKY" ] || TRICKY="not set"
 
-if [ -f /data/adb/service.d/ospl-fix.sh ]; then
+if [ -f /data/adb/service.d/ospl-fix.sh ] || [ -f /data/adb/modules/ospl-fix/service.sh ]; then
     SERVICE=present
 else
     SERVICE=missing

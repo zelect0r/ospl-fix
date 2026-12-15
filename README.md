@@ -9,6 +9,19 @@ A small root module for **Magisk / KernelSU / APatch** that makes the built-in O
 <details>
 <summary>Changelog: changes since v1.2</summary>
 
+### v2.1: Fix SPL patching on KernelSU / APatch
+
+- Fixed "Error" when applying the fix on KernelSU or APatch: `resetprop` is
+  now located on all root solutions (APatch `/data/adb/ap/bin`, Magisk
+  `/data/adb/magisk`, KernelSU `/data/adb/ksu/bin`), matching the lookup used
+  by the rdes project.
+- The boot fix now also runs through the module's `service.sh` hook, which
+  Magisk, KernelSU and APatch execute; the legacy `/data/adb/service.d` copy
+  is kept for older Magisk setups, and the WebUI accepts both.
+- Errors are now printed to stderr, so the WebUI shows the real cause instead
+  of a generic "Error", and a failed system SPL write no longer reports
+  success.
+
 ### v2.0: WebUI overhaul - themes and 23 languages
 
 - Added a complete Material 3 theme system to the WebUI: **Dark**
@@ -42,7 +55,11 @@ At boot this module sets:
 | `ro.vendor.build.security_patch` | `max(ROM SPL, current month on the 5th)` | Kept spoofed for Play Integrity |
 | `/data/adb/tricky_store/security_patch.txt` | `all=<same value>` | Keeps Tricky Store on the current date |
 
-The module installs `/data/adb/service.d/ospl-fix.sh`. It corrects the spoofed system SPL without overwriting Integrity Box's `prop.sh`.
+At boot the module fix runs through the module's `service.sh` hook (Magisk,
+KernelSU and APatch). Installing additionally places a legacy copy at
+`/data/adb/service.d/ospl-fix.sh` for older Magisk setups; running the fix
+twice is harmless because it is idempotent. It corrects the spoofed system
+SPL without overwriting Integrity Box's `prop.sh`.
 
 ## How do I recognize the problem?
 

@@ -1,15 +1,25 @@
 #!/system/bin/sh
-# OTA SPL Fix - runs at boot from /data/adb/service.d/ospl-fix.sh
-# and can also be called manually from the WebUI or the action button.
+# OTA SPL Fix - runs at boot from the module service.sh (Magisk/KernelSU/
+# APatch) or the legacy /data/adb/service.d/ospl-fix.sh, and can also be
+# called manually from the WebUI or the action button.
 
 LOG_DIR="/data/adb/OtaSplFix"
 LOG_FILE="$LOG_DIR/fix.log"
 MODULE="/data/adb/modules/ospl-fix"
+FAIL=0
 
 mkdir -p "$LOG_DIR" 2>/dev/null
 
 log() {
     printf '%s | %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$1" >> "$LOG_FILE" 2>/dev/null
+}
+
+# Report a fatal error on the log AND on stderr, so the WebUI shows the real
+# reason instead of a generic "Error".
+fatal() {
+    log "ERROR: $1"
+    echo "ERROR: $1" >&2
+    exit 1
 }
 
 log "--- Start ---"
@@ -18,12 +28,16 @@ log "--- Start ---"
 [ -f "$MODULE/disable" ] && { log "Module disabled, skipping"; exit 0; }
 [ -f /data/adb/Box-Brain/safemode ] && { log "Safemode active, skipping"; exit 0; }
 
-RESETPROP="$(command -v resetprop 2>/dev/null)"
-[ -n "$RESETPROP" ] || RESETPROP="/data/adb/magisk/resetprop"
-if [ ! -x "$RESETPROP" ]; then
-    log "ERROR: resetprop not found"
-    exit 1
-fi
+# Locate resetprop. It lives in different places depending on the root
+# solution: Magisk (/data/adb/magisk), KernelSU (/data/adb/ksu/bin) and
+# APatch (/data/adb/ap/bin). Same search order as the rdes project.
+RESETPROP=""
+for _R in "$(command -v resetprop 2>/dev/null)" \
+          /data/adb/ap/bin/resetprop /data/adb/magisk/resetprop \
+          /data/adb/ksu/bin/resetprop; do
+    [ -n "$_R" ] && [ -x "$_R" ] && { RESETPROP="$_R"; break; }
+done
+[ -n "$RESETPROP" ] || fatal "resetprop not found (Magisk/KernelSU/APatch)"
 
 # Read the real SPL from the ROM file, not from getprop (which may be spoofed)
 REAL=""
@@ -33,10 +47,7 @@ for file in /system/build.prop /system/system/build.prop; do
     [ -n "$REAL" ] && break
 done
 [ -n "$REAL" ] || REAL="$(getprop ro.system.build.version.security_patch 2>/dev/null)"
-if [ -z "$REAL" ]; then
-    log "ERROR: no real SPL found"
-    exit 1
-fi
+[ -n "$REAL" ] || fatal "no real SPL found"
 
 # Target for vendor SPL / Tricky Store: max(ROM SPL, current month on the 5th)
 MONTH="$(date +%Y-%m)-05"
@@ -53,6 +64,8 @@ elif "$RESETPROP" ro.build.version.security_patch "$REAL" 2>/dev/null; then
     log "System SPL corrected: $CURRENT -> $REAL"
 else
     log "ERROR: could not set system SPL (current: $CURRENT)"
+    echo "ERROR: could not set system SPL (current: $CURRENT)" >&2
+    FAIL=1
 fi
 
 # Vendor SPL and Tricky Store stay spoofed (for Play Integrity only)
@@ -75,4 +88,4 @@ else
 fi
 
 log "--- End ---"
-exit 0
+exit "$FAIL"

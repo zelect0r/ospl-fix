@@ -16,6 +16,7 @@ include = [
     "customize.sh",
     "uninstall.sh",
     "action.sh",
+    "service.sh",
     "README.md",
     "scripts",
     "webroot",
